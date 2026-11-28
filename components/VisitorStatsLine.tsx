@@ -5,7 +5,7 @@ import { formatCount } from "@/lib/format";
 import { getLiveStats, subscribeLiveStats } from "@/lib/stats-store";
 import type { VisitorStats } from "@/lib/visitor-stats";
 
-/** "● 12 reading now · 1.2K visitors this month", updated by the heartbeat. */
+/** "🟢 12 reading now · 👀 1.2K visitors this month", updated by the heartbeat. */
 export function VisitorStatsLine({ initial }: { initial: VisitorStats }) {
   const live = useSyncExternalStore(subscribeLiveStats, getLiveStats, () => null);
   const stats = live ?? initial;
@@ -14,17 +14,15 @@ export function VisitorStatsLine({ initial }: { initial: VisitorStats }) {
   const visitors = Math.max(reading, stats.visitorsThisMonth);
 
   return (
-    <p className="mt-3 flex h-5 items-center gap-2 overflow-hidden text-[0.8125rem] whitespace-nowrap text-ink-soft max-[359px]:text-xs">
-      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-live" />
+    <p className="mb-4 flex items-center gap-1.5 overflow-hidden text-xs font-semibold whitespace-nowrap text-ink-soft max-[359px]:text-[11px]">
+      <span aria-hidden="true">🟢</span>
       <span>
-        <span className="font-semibold text-ink tabular-nums">{formatCount(reading)}</span> reading
-        now
+        <span className="tabular-nums">{formatCount(reading)}</span> reading now
       </span>
-      <span aria-hidden="true" className="text-ink-soft/50">
-        |
-      </span>
+      <span aria-hidden="true">·</span>
+      <span aria-hidden="true">👀</span>
       <span>
-        <span className="font-semibold text-ink tabular-nums">{formatCount(visitors)}</span>{" "}
+        <span className="tabular-nums">{formatCount(visitors)}</span>{" "}
         {visitors === 1 ? "visitor" : "visitors"} this month
       </span>
     </p>
@@ -33,5 +31,5 @@ export function VisitorStatsLine({ initial }: { initial: VisitorStats }) {
 
 /** Same height while the numbers load, so nothing jumps. */
 export function VisitorStatsPlaceholder() {
-  return <p aria-hidden="true" className="mt-3 h-5" />;
+  return <p aria-hidden="true" className="mb-4 h-4 text-xs max-[359px]:text-[11px]" />;
 }

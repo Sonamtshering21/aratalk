@@ -61,22 +61,22 @@ export function CommentsSection({
 
   if (ordered.length === 0) {
     return (
-      <EmptyState title="No replies yet">
-        <p>The cup&apos;s still full. Be the first to say something.</p>
+      <EmptyState emoji="💬" title="No comments yet">
+        <p>Pour a cup and be the first to reply.</p>
       </EmptyState>
     );
   }
 
   return (
     <>
-      <ol className="border-t border-rule">
+      <ol className="space-y-3">
         {ordered.map((thread) => (
           <CommentThread key={thread.id} postId={postId} thread={thread} now={now} />
         ))}
       </ol>
-      <div className="mt-5 flex flex-col items-start gap-2">
+      <div className="mt-5 flex flex-col items-center gap-2 text-center">
         {status === "error" && (
-          <p role="alert" className="text-sm font-semibold text-danger">
+          <p role="alert" className="text-sm font-semibold text-red-800">
             Couldn&apos;t load more comments. Check your connection and try again.
           </p>
         )}
@@ -85,7 +85,7 @@ export function CommentsSection({
             type="button"
             onClick={() => void loadMore()}
             disabled={status === "loading"}
-            className="min-h-11 rounded-[5px] border border-espresso/30 px-4 text-sm font-semibold text-espresso transition-colors hover:border-espresso hover:bg-espresso/[0.04] active:bg-espresso/10 disabled:opacity-60"
+            className="min-h-11 rounded-full border border-espresso/15 bg-card px-6 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95 disabled:opacity-60"
           >
             {status === "loading" ? "Loading…" : status === "error" ? "Try again" : "Load more comments"}
           </button>

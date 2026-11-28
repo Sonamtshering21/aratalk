@@ -44,9 +44,9 @@ export default function PostPage({ params }: PageProps<"/post/[id]">) {
     <>
       <Link
         href="/"
-        className="-ml-2 mb-4 inline-flex min-h-11 items-center gap-1.5 rounded-[5px] px-2 text-sm text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
+        className="-ml-3 mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
       >
-        <ArrowLeftIcon size={16} /> All talks
+        <ArrowLeftIcon size={18} /> Back to the feed
       </Link>
       <Suspense fallback={<PostPageSkeleton />}>
         {params.then(({ id }) => (
@@ -64,27 +64,26 @@ async function PostDetail({ id }: { id: string }) {
 
   return (
     <>
-      <article className="max-w-[65ch]">
-        <h1 className="font-serif text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.015em] break-words text-ink sm:text-[2.375rem]">
-          {post.title}
-        </h1>
-
-        <div className="mt-4 flex items-center gap-3 text-sm">
+      <article className="rounded-card bg-card p-5 shadow-card sm:p-7">
+        <div className="mb-4 flex items-center gap-3 text-sm">
           <Avatar nickname={post.nickname} size="md" />
-          <p className="min-w-0 leading-tight">
-            <span className="block truncate font-semibold text-ink">{post.nickname}</span>
-            <time dateTime={post.createdAt.toISOString()} className="text-[0.8125rem] text-ink-soft">
+          <div className="min-w-0">
+            <p className="truncate font-bold text-espresso">{post.nickname}</p>
+            <time dateTime={post.createdAt.toISOString()} className="text-ink-soft">
               {timeAgo(post.createdAt, now)}
             </time>
-          </p>
+          </div>
         </div>
 
-        <p className="mt-6 text-[1.0625rem] leading-[1.7] break-words whitespace-pre-wrap text-ink">
+        <h1 className="text-2xl leading-tight font-extrabold tracking-tight break-words text-ink sm:text-3xl">
+          {post.title}
+        </h1>
+        <p className="mt-4 text-[1.05rem] leading-relaxed break-words whitespace-pre-wrap text-ink">
           {post.body}
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center border-y border-rule py-1">
-          <div className="-ml-2 flex flex-wrap items-center">
+        <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-espresso/10 pt-3">
+          <div className="-ml-3 flex flex-wrap items-center gap-1">
             <LikeButton
               id={post.id}
               initialLiked={post.likedByMe}
@@ -93,9 +92,9 @@ async function PostDetail({ id }: { id: string }) {
             />
             <a
               href="#comments"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[5px] px-2 text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
             >
-              <ChatIcon size={20} />
+              <ChatIcon size={22} />
               <span className="tabular-nums">{formatCount(post.commentCount)}</span>
               <span className="sr-only">comments</span>
             </a>
@@ -115,15 +114,12 @@ async function PostDetail({ id }: { id: string }) {
         </div>
       </article>
 
-      <section id="comments" className="mt-10 max-w-[65ch] scroll-mt-24">
-        <h2 className="mb-4 flex items-baseline gap-2 font-serif text-[1.375rem] font-semibold text-espresso">
-          Comments
-          <span className="font-sans text-base font-normal text-ink-soft tabular-nums">
-            {post.commentCount}
-          </span>
+      <section id="comments" className="mt-8 scroll-mt-24">
+        <h2 className="mb-3 text-lg font-extrabold text-espresso">
+          Comments <span className="text-ink-soft">({post.commentCount})</span>
         </h2>
         <CommentForm postId={post.id} />
-        <div className="mt-6">
+        <div className="mt-5">
           <CommentsSection postId={post.id} initial={comments} now={now} />
         </div>
       </section>

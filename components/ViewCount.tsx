@@ -26,10 +26,12 @@ export function ViewCount({
 
   return (
     <span
-      className={`inline-flex min-h-11 items-center gap-1.5 text-ink-soft ${md ? "px-2" : "px-2 text-sm"}`}
+      className={`inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft ${
+        md ? "px-3" : "px-1 text-sm text-ink-soft/90"
+      }`}
       title={`${count.toLocaleString("en")} views`}
     >
-      <EyeIcon size={md ? 20 : 18} />
+      <EyeIcon size={md ? 21 : 18} />
       <span className="tabular-nums">{formatCount(count)}</span>
       <span className="sr-only">views</span>
     </span>

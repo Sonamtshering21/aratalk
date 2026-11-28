@@ -63,7 +63,7 @@ export function CommentThread({
   const replyBox = (target: ReplyTarget) =>
     replyTo?.id === target.id && (
       // No avatar-indent on phones so the box keeps enough width inside replies.
-      <div className="pb-2 sm:pl-8">
+      <div className="pb-2 sm:pl-10.5">
         <CommentForm
           // The server attaches replies-to-replies to the top-level comment.
           postId={postId}
@@ -79,20 +79,20 @@ export function CommentThread({
     );
 
   return (
-    <li className="min-w-0 border-b border-rule pt-4 pb-1">
+    <li className="min-w-0 rounded-card bg-card px-4 pt-4 pb-1 shadow-card">
       {comment ? (
         <>
           <CommentRow comment={comment} now={now} onReply={() => setReplyTo(comment)} />
           {replyBox(comment)}
         </>
       ) : (
-        <p className="flex min-h-11 items-center pb-3 font-serif text-sm text-ink-soft italic">
-          This comment was hidden after reports.
+        <p className="flex min-h-11 items-center gap-2 pb-3 text-sm text-ink-soft italic">
+          <span aria-hidden="true">🙈</span> This comment was hidden
         </p>
       )}
 
       {replies.length > 0 && (
-        <div className="mt-1 mb-3 ml-3 border-l border-espresso/20 pl-3.5 sm:pl-5">
+        <div className="mt-1 mb-3 ml-3 border-l-2 border-gold/45 pl-3 sm:ml-4 sm:pl-4">
           <ol className="space-y-1" aria-label="Replies">
             {replies.map((reply) => (
               <li key={reply.id} className="min-w-0 pt-2">
@@ -106,7 +106,7 @@ export function CommentThread({
               type="button"
               onClick={() => void loadMore()}
               disabled={status === "loading"}
-              className="mt-1 -ml-2 inline-flex min-h-11 items-center rounded-[5px] px-2 text-sm font-semibold text-gold-deep transition-colors hover:bg-gold-soft/70 active:bg-gold-soft disabled:opacity-60"
+              className="mt-1 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold text-gold-deep transition hover:bg-gold-soft active:scale-95 disabled:opacity-60"
             >
               {status === "loading"
                 ? "Loading…"
@@ -132,18 +132,18 @@ function CommentRow({
 }) {
   return (
     <article className="min-w-0">
-      <div className="flex min-w-0 items-center gap-2 text-[0.8125rem] text-ink-soft">
+      <div className="flex min-w-0 items-center gap-2.5 text-sm">
         <Avatar nickname={comment.nickname} />
-        <span className="min-w-0 truncate font-semibold text-ink">{comment.nickname}</span>
-        <span aria-hidden="true">·</span>
-        <time dateTime={comment.createdAt} className="shrink-0">
+        <span className="min-w-0 truncate font-bold text-espresso">{comment.nickname}</span>
+        <span className="text-ink-soft" aria-hidden="true">·</span>
+        <time dateTime={comment.createdAt} className="shrink-0 text-ink-soft">
           {timeAgo(new Date(comment.createdAt), now)}
         </time>
       </div>
-      <p className="mt-1 pl-8 leading-relaxed wrap-anywhere whitespace-pre-wrap text-ink">
+      <p className="mt-1.5 pl-10.5 leading-relaxed wrap-anywhere whitespace-pre-wrap text-ink">
         {comment.body}
       </p>
-      <div className="flex flex-wrap items-center pl-6">
+      <div className="-ml-3 flex flex-wrap items-center pl-10.5">
         <LikeButton
           id={comment.id}
           target="comment"
@@ -155,9 +155,9 @@ function CommentRow({
           type="button"
           onClick={onReply}
           aria-label={`Reply to ${comment.nickname}`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-[5px] px-2 text-[0.8125rem] text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-ink-soft transition hover:bg-cream hover:text-espresso active:scale-95"
         >
-          <ReplyIcon size={15} /> Reply
+          <ReplyIcon size={16} /> Reply
         </button>
         <ReportButton targetType="COMMENT" targetId={comment.id} />
       </div>

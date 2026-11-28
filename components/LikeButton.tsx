@@ -69,18 +69,18 @@ export function LikeButton({
         aria-pressed={state.liked}
         aria-label={`${state.liked ? "Unlike" : "Like"} this ${target}`}
         title={error ?? undefined}
-        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[5px] px-2 transition-colors active:bg-espresso/10 ${
+        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 font-bold transition active:scale-95 ${
           md ? "text-base" : xs ? "text-xs" : "text-sm"
         } ${
           state.liked
-            ? "font-semibold text-gold-deep hover:bg-gold-soft/70"
-            : "text-ink-soft hover:bg-espresso/[0.06] hover:text-espresso"
+            ? "bg-gold-soft text-gold-deep"
+            : "text-ink-soft hover:bg-cream hover:text-espresso"
         }`}
       >
         <HeartIcon
           key={bump}
           filled={state.liked}
-          size={md ? 20 : xs ? 16 : 18}
+          size={md ? 22 : xs ? 16 : 19}
           className={bump > 0 && state.liked ? "animate-pop" : undefined}
         />
         <span className="tabular-nums">{state.count}</span>
@@ -88,7 +88,7 @@ export function LikeButton({
       {error && (
         <span
           role="alert"
-          className="animate-fade-in absolute top-full left-0 z-20 mt-1 w-56 rounded-[5px] bg-espresso px-3 py-2 text-xs text-cream"
+          className="absolute top-full left-0 z-20 mt-1 w-56 rounded-xl bg-espresso px-3 py-2 text-xs font-semibold text-cream shadow-lg"
         >
           {error}
         </span>

@@ -13,18 +13,10 @@ const NEW_POSTS_POLL_MS = 60_000;
 
 type Status = "idle" | "loading" | "error";
 
-const EMPTY_TEXT: Record<FeedTab, { title: string; body: string; link: string }> = {
-  latest: { title: "Nobody's poured a cup yet", body: "It's quiet in here.", link: "Start the first talk" },
-  trending: {
-    title: "Nothing's simmering yet",
-    body: "Talks from the last 30 days rise here once people join in.",
-    link: "Start one",
-  },
-  top: {
-    title: "Nothing at the top in this range",
-    body: "Try a longer range, or",
-    link: "start something worth talking about",
-  },
+const EMPTY_TEXT: Record<FeedTab, { title: string; body: string }> = {
+  latest: { title: "It's quiet around the fire", body: "No one has spoken up yet." },
+  trending: { title: "Nothing's trending yet", body: "Conversations from the last 30 days show up here." },
+  top: { title: "No top posts in this range", body: "Try a longer time range, or start something worth talking about." },
 };
 
 export function FeedList({
@@ -102,14 +94,11 @@ export function FeedList({
   if (posts.length === 0 && !cursor) {
     const text = EMPTY_TEXT[tab];
     return (
-      <EmptyState title={text.title}>
+      <EmptyState emoji="🫖" title={text.title}>
         <p>
           {text.body}{" "}
-          <Link
-            href="/new"
-            className="font-semibold text-gold-deep underline decoration-gold/60 underline-offset-2 hover:decoration-gold-deep"
-          >
-            {text.link}
+          <Link href="/new" className="font-bold text-gold-deep underline underline-offset-2">
+            Start a conversation
           </Link>
           .
         </p>
@@ -126,12 +115,12 @@ export function FeedList({
     >
       <NewPostsPill since={initial.readAt} />
 
-      <div>
+      <div className="space-y-4">
         {posts.map((post) => (
           <PostCard key={post.id} post={post} now={now} />
         ))}
         {status === "loading" && (
-          <div role="status" aria-label="Loading more posts">
+          <div className="space-y-4" role="status" aria-label="Loading more posts">
             <PostCardSkeleton />
             <PostCardSkeleton />
           </div>
@@ -140,9 +129,9 @@ export function FeedList({
 
       <div ref={sentinel} aria-hidden="true" className="h-px" />
 
-      <div className="mt-6 flex flex-col items-start gap-2">
+      <div className="mt-6 flex flex-col items-center gap-2 text-center">
         {status === "error" && (
-          <p role="alert" className="text-sm font-semibold text-danger">
+          <p role="alert" className="text-sm font-semibold text-red-800">
             Couldn&apos;t load more posts. Check your connection and try again.
           </p>
         )}
@@ -150,13 +139,13 @@ export function FeedList({
           <button
             type="button"
             onClick={() => void loadMore()}
-            className="min-h-11 rounded-[5px] border border-espresso/30 px-4 text-sm font-semibold text-espresso transition-colors hover:border-espresso hover:bg-espresso/[0.04] active:bg-espresso/10"
+            className="min-h-11 rounded-full border border-espresso/15 bg-card px-6 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95"
           >
-            {status === "error" ? "Try again" : "Load more talks"}
+            {status === "error" ? "Try again" : "Load more"}
           </button>
         )}
         {!cursor && (
-          <p className="py-2 font-serif text-ink-soft italic">That&apos;s the last cup. Check back soon.</p>
+          <p className="py-4 font-bold text-ink-soft">You&apos;ve reached the end 🍶</p>
         )}
       </div>
     </div>
@@ -191,7 +180,7 @@ function NewPostsPill({ since }: { since: number }) {
   if (count === 0) return null;
 
   return (
-    <div className="pointer-events-none sticky top-[4.5rem] z-20 mt-2 flex justify-center">
+    <div className="pointer-events-none sticky top-20 z-20 -mt-2 mb-3 flex justify-center">
       <button
         type="button"
         onClick={() => {
@@ -199,10 +188,10 @@ function NewPostsPill({ since }: { since: number }) {
           window.scrollTo({ top: 0, behavior: "smooth" });
           router.refresh();
         }}
-        className="animate-fade-in pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-espresso px-4 text-sm font-semibold text-cream transition-colors hover:bg-espresso-soft active:bg-ink"
+        className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-espresso px-5 text-sm font-bold text-cream shadow-card-hover transition hover:bg-espresso-soft active:scale-95"
       >
         <span aria-hidden="true">↑</span>
-        {count === 1 ? "1 new talk" : `${count > 99 ? "99+" : count} new talks`} · tap to refresh
+        {count === 1 ? "1 new post" : `${count > 99 ? "99+" : count} new posts`}: tap to refresh
       </button>
     </div>
   );

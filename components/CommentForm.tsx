@@ -49,7 +49,7 @@ export function CommentForm({ postId, parentId, replyingTo, onCancel, onDone }: 
   return (
     <form
       action={formAction}
-      className={isReply ? "mt-2" : undefined}
+      className={isReply ? "mt-2" : "rounded-card bg-card p-4 shadow-card"}
     >
       <Honeypot />
       <label htmlFor={fieldId} className="sr-only">
@@ -67,11 +67,11 @@ export function CommentForm({ postId, parentId, replyingTo, onCancel, onDone }: 
         maxLength={MAX}
         rows={isReply ? 2 : 3}
         autoFocus={isReply}
-        placeholder={isReply ? `Reply to ${replyingTo ?? "this comment"}…` : "Say something kind, or something true…"}
-        className="w-full resize-y rounded-[5px] border border-espresso/25 bg-card px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-soft transition-colors hover:border-espresso/40 focus:border-gold-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-deep focus-visible:outline-offset-0"
+        placeholder={isReply ? `Reply to ${replyingTo ?? "this comment"}…` : "Add your thoughts…"}
+        className="w-full resize-y rounded-2xl border border-espresso/15 bg-cream/50 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink-soft/70 transition focus:border-gold focus:bg-white focus:outline-none"
       />
       {state.error && (
-        <p role="alert" className="mt-2 border-l-2 border-danger pl-3 text-sm font-semibold text-danger">
+        <p role="alert" className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
           {state.error}
         </p>
       )}
@@ -84,7 +84,7 @@ export function CommentForm({ postId, parentId, replyingTo, onCancel, onDone }: 
             <button
               type="button"
               onClick={onCancel}
-              className="min-h-11 rounded-[5px] px-3 text-sm text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
+              className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
             >
               Cancel
             </button>
@@ -92,10 +92,10 @@ export function CommentForm({ postId, parentId, replyingTo, onCancel, onDone }: 
           <button
             type="submit"
             disabled={pending || body.trim().length === 0}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-espresso px-4 text-sm font-semibold text-cream transition-colors hover:bg-espresso-soft active:bg-ink disabled:cursor-not-allowed disabled:bg-cream-deep disabled:text-ink-soft"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
           >
-            <SendIcon size={16} />
-            {pending ? "Sending…" : isReply ? "Reply" : "Post comment"}
+            <SendIcon size={17} />
+            {pending ? "Sending…" : isReply ? "Reply" : "Comment"}
           </button>
         </div>
       </div>

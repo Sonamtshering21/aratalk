@@ -16,12 +16,12 @@ export function CreatePostForm() {
   const bodyOk = body.trim().length >= 1;
 
   return (
-    <form action={formAction} className="space-y-5 rounded-card bg-card p-5 shadow-card sm:p-6">
+    <form action={formAction} className="max-w-[65ch] space-y-6">
       <Honeypot />
 
       <div>
         <div className="mb-1.5 flex items-baseline justify-between">
-          <label htmlFor="title" className="font-bold text-espresso">
+          <label htmlFor="title" className="font-semibold text-espresso">
             Title
           </label>
           <span className="text-xs text-ink-soft tabular-nums">
@@ -37,15 +37,15 @@ export function CreatePostForm() {
           minLength={3}
           maxLength={TITLE_MAX}
           autoComplete="off"
-          placeholder="What's on your mind?"
-          className="min-h-12 w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-gold focus:bg-white focus:outline-none"
+          placeholder="e.g. Where’s the best ema datshi in Paro?"
+          className="min-h-12 w-full rounded-[5px] border border-espresso/25 bg-card px-3.5 font-serif text-lg text-ink placeholder:font-sans placeholder:text-base placeholder:text-ink-soft transition-colors hover:border-espresso/40 focus:border-gold-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-deep focus-visible:outline-offset-0"
         />
       </div>
 
       <div>
         <div className="mb-1.5 flex items-baseline justify-between">
-          <label htmlFor="body" className="font-bold text-espresso">
-            Description
+          <label htmlFor="body" className="font-semibold text-espresso">
+            Say more
           </label>
           <span className="text-xs text-ink-soft tabular-nums">
             {body.length}/{BODY_MAX}
@@ -59,27 +59,27 @@ export function CreatePostForm() {
           required
           maxLength={BODY_MAX}
           rows={7}
-          placeholder="Tell the story, ask the question, share the thought…"
-          className="w-full resize-y rounded-2xl border border-espresso/15 bg-cream/50 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink-soft/70 transition focus:border-gold focus:bg-white focus:outline-none"
+          placeholder="Tell the story or ask the question. Leave out names, yours and anyone else’s."
+          className="w-full resize-y rounded-[5px] border border-espresso/25 bg-card px-3.5 py-3 text-base leading-relaxed text-ink placeholder:text-ink-soft transition-colors hover:border-espresso/40 focus:border-gold-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-deep focus-visible:outline-offset-0"
         />
       </div>
 
       {state.error && (
-        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+        <p role="alert" className="border-l-2 border-danger pl-3 text-sm font-semibold text-danger">
           {state.error}
         </p>
       )}
 
-      <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-ink-soft">
+      <div className="flex flex-col-reverse items-stretch gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-ink-soft">
           You&apos;ll post under a random nickname. Text only, up to 2 links.
         </p>
         <button
           type="submit"
           disabled={pending || !titleOk || !bodyOk}
-          className="min-h-12 rounded-full bg-gold px-6 font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="min-h-12 rounded-[5px] bg-espresso px-5 font-semibold text-cream transition-colors hover:bg-espresso-soft active:bg-ink disabled:cursor-not-allowed disabled:bg-cream-deep disabled:text-ink-soft"
         >
-          {pending ? "Posting…" : "Share anonymously"}
+          {pending ? "Pouring…" : "Post anonymously"}
         </button>
       </div>
     </form>

@@ -4,12 +4,11 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import { feedHref, parseFeedParams, type FeedTab, type TopRange } from "@/lib/feed-types";
 import { useFeedNav } from "./FeedNav";
-import { FlameIcon, SparkIcon, TrophyIcon } from "./icons";
 
-const TABS: { id: FeedTab; label: string; Icon: typeof SparkIcon }[] = [
-  { id: "latest", label: "Latest", Icon: SparkIcon },
-  { id: "trending", label: "Trending", Icon: FlameIcon },
-  { id: "top", label: "Top", Icon: TrophyIcon },
+const TABS: { id: FeedTab; label: string }[] = [
+  { id: "latest", label: "Latest" },
+  { id: "trending", label: "Trending" },
+  { id: "top", label: "Top" },
 ];
 
 const RANGES: { id: TopRange; label: string }[] = [
@@ -35,9 +34,9 @@ export function FeedTabs({ active: current, range: currentRange }: { active: Fee
   };
 
   return (
-    <div className="mb-5 space-y-3">
-      <nav aria-label="Feed" className="grid grid-cols-3 gap-1 rounded-full bg-cream-deep p-1">
-        {TABS.map(({ id, label, Icon }) => {
+    <div className="mb-1">
+      <nav aria-label="Feed" className="flex gap-6 border-b border-rule">
+        {TABS.map(({ id, label }) => {
           const isActive = active === id;
           return (
             <Link
@@ -45,13 +44,12 @@ export function FeedTabs({ active: current, range: currentRange }: { active: Fee
               href={feedHref(id, range)}
               onClick={onClick(feedHref(id, range))}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full text-sm font-bold transition active:scale-[0.97] ${
+              className={`relative -mb-px flex min-h-11 items-center border-b-2 text-[0.9375rem] transition-colors ${
                 isActive
-                  ? "bg-espresso text-cream shadow-sm"
-                  : "text-ink-soft hover:bg-white/60 hover:text-espresso"
+                  ? "border-gold font-semibold text-espresso"
+                  : "border-transparent text-ink-soft hover:border-espresso/25 hover:text-espresso active:text-ink"
               }`}
             >
-              <Icon size={17} />
               {label}
             </Link>
           );
@@ -59,23 +57,29 @@ export function FeedTabs({ active: current, range: currentRange }: { active: Fee
       </nav>
 
       {active === "top" && (
-        <nav aria-label="Time range" className="flex flex-wrap gap-2">
-          {RANGES.map(({ id, label }) => {
+        <nav aria-label="Time range" className="flex flex-wrap items-center gap-x-1 text-sm">
+          {RANGES.map(({ id, label }, i) => {
             const isActive = (range ?? "week") === id;
             return (
-              <Link
-                key={id}
-                href={feedHref("top", id)}
-                onClick={onClick(feedHref("top", id))}
-                aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-bold transition active:scale-95 ${
-                  isActive
-                    ? "border-gold bg-gold-soft text-gold-deep"
-                    : "border-espresso/15 text-ink-soft hover:border-gold/60 hover:text-espresso"
-                }`}
-              >
-                {label}
-              </Link>
+              <span key={id} className="flex items-center gap-x-1">
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-ink-soft/50">
+                    ·
+                  </span>
+                )}
+                <Link
+                  href={feedHref("top", id)}
+                  onClick={onClick(feedHref("top", id))}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex min-h-11 items-center rounded-[4px] px-1.5 transition-colors ${
+                    isActive
+                      ? "font-semibold text-gold-deep underline decoration-gold decoration-2 underline-offset-[6px]"
+                      : "text-ink-soft hover:text-espresso"
+                  }`}
+                >
+                  {label}
+                </Link>
+              </span>
             );
           })}
         </nav>

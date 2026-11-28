@@ -46,7 +46,7 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
 
   if (message) {
     return (
-      <p role="status" className="flex min-h-11 items-center px-3 text-xs font-semibold text-ink-soft">
+      <p role="status" className="flex min-h-11 items-center px-2 text-[0.8125rem] text-ink-soft italic">
         {message}
       </p>
     );
@@ -59,13 +59,13 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-[5px] px-2 text-[0.8125rem] text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
         >
-          <FlagIcon size={16} /> Report
+          <FlagIcon size={15} /> Report
         </button>
       ) : (
-        <form onSubmit={submit} className="mt-2 rounded-2xl bg-cream p-3">
-          <label htmlFor={inputId} className="block text-sm font-bold text-espresso">
+        <form onSubmit={submit} className="animate-fade-in my-2 rounded-[5px] border border-rule bg-paper p-3">
+          <label htmlFor={inputId} className="block text-sm font-semibold text-espresso">
             Report this {label}
           </label>
           <input
@@ -73,11 +73,11 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             maxLength={200}
-            placeholder="Reason (optional)"
-            className="mt-2 min-h-11 w-full rounded-xl border border-espresso/15 bg-white px-3 text-sm focus:border-gold focus:outline-none"
+            placeholder="What’s wrong with it? (optional)"
+            className="mt-2 min-h-11 w-full rounded-[5px] border border-espresso/25 bg-card px-3 text-base text-ink placeholder:text-ink-soft focus:border-gold-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-gold-deep focus-visible:outline-offset-0 sm:text-sm"
           />
           {error && (
-            <p role="alert" className="mt-2 text-xs font-semibold text-red-800">
+            <p role="alert" className="mt-2 text-xs font-semibold text-danger">
               {error}
             </p>
           )}
@@ -85,14 +85,14 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft hover:bg-cream-deep"
+              className="min-h-11 rounded-[5px] px-3 text-sm text-ink-soft transition-colors hover:bg-espresso/[0.06] hover:text-espresso active:bg-espresso/10"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 rounded-full bg-espresso px-4 text-sm font-bold text-cream transition hover:bg-espresso-soft active:scale-95 disabled:opacity-60"
+              className="min-h-11 rounded-[5px] bg-espresso px-4 text-sm font-semibold text-cream transition-colors hover:bg-espresso-soft active:bg-ink disabled:cursor-not-allowed disabled:bg-cream-deep disabled:text-ink-soft"
             >
               {pending ? "Sending…" : "Send report"}
             </button>

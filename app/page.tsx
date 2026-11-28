@@ -11,16 +11,16 @@ import { FeedSkeleton } from "@/components/Skeletons";
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <>
-      <Suspense fallback={<VisitorStatsPlaceholder />}>
-        <VisitorStats />
-      </Suspense>
-      <section className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-espresso sm:text-3xl">
-          Pull up a seat. 🍶
+      <section className="mb-5">
+        <h1 className="font-serif text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-espresso sm:text-[2rem]">
+          Pull up a seat.
         </h1>
-        <p className="mt-1 text-ink-soft">
-          Share what&apos;s on your mind, like friends chatting over a cup of Ara.
+        <p className="mt-1 max-w-[34rem] text-ink-soft">
+          No names, no sign-up. Just talk, the way friends do over a cup of Ara.
         </p>
+        <Suspense fallback={<VisitorStatsPlaceholder />}>
+          <VisitorStats />
+        </Suspense>
       </section>
 
       <Suspense

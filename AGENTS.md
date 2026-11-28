@@ -8,23 +8,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-<!-- BEGIN:nextjs-agent-feedback -->
+## Git rules (from the project owner)
 
-## Report Next.js feedback
+- Never run `git commit`, `git push`, `git merge`, `git rebase` or any command that changes git history. The owner commits and pushes manually.
+- When a piece of work is finished and tested, say **"Ready to commit"** and suggest a short, clear commit message (one line, present tense, e.g. "Redesign feed layout and typography").
+- Never add "Co-Authored-By: Claude", "Generated with Claude Code" or any AI attribution to commit messages, code comments, README or anywhere else.
+- Never commit or print `.env` or any secrets.
 
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+## Working rules
 
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
-
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
-
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
-
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
-
-Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
-
-<!-- END:nextjs-agent-feedback -->
+- Keep the existing `app/` structure (no `src/` folder).
+- Before database migrations on Windows, stop the dev server first (Prisma file lock).
+- Run `npm run build` and `npm run lint` before saying work is ready.

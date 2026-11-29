@@ -36,6 +36,12 @@ model Post {
 
   @@index([hidden, createdAt])
   @@index([authorHash, createdAt])
+  /// Search (lib/search.ts): trigram indexes for ILIKE and typo-tolerant matching
+  /// (needs the pg_trgm extension). The full-text index on
+  /// post_search_vector(title, body) can't be expressed here; it lives only in
+  /// migration 20261129163146_post_search, and Prisma leaves it alone.
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Post_title_trgm_idx")
+  @@index([body(ops: raw("gin_trgm_ops"))], type: Gin, map: "Post_body_trgm_idx")
 }
 
 model Comment {

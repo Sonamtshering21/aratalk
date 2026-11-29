@@ -20,6 +20,7 @@ export const LIMITS = {
   share: { max: 30, windowMs: MINUTE }, // same rule as likes, its own bucket
   view: { max: 1, windowMs: 10_000 }, // one view batch
   report: { max: 10, windowMs: HOUR },
+  search: { max: 30, windowMs: MINUTE }, // page loads and "load more" both count
   // Heartbeats (~1/min/tab). Idempotent per browser; a whole carrier NAT can
   // share one IP, so the per-IP allowance is much looser than for writes.
   presence: { max: 3, windowMs: MINUTE, ipFactor: 100 },

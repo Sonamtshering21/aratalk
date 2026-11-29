@@ -4,13 +4,23 @@ import { formatCount } from "@/lib/format";
 import { CardViewTracker } from "./CardViewTracker";
 import { timeAgo } from "@/lib/time";
 import { Avatar } from "./Avatar";
+import { Highlight } from "./Highlight";
 import { LikeButton } from "./LikeButton";
 import { ShareButton } from "./ShareButton";
 import { ViewCount } from "./ViewCount";
 import { ChatIcon } from "./icons";
 
 // Renders on the server (first page) and the client (infinite scroll pages).
-export function PostCard({ post, now }: { post: FeedPost; now: number }) {
+export function PostCard({
+  post,
+  now,
+  highlight,
+}: {
+  post: FeedPost;
+  now: number;
+  /** Search terms to mark in the title and excerpt. */
+  highlight?: string[];
+}) {
   const href = `/post/${post.id}`;
   const createdAt = new Date(post.createdAt);
   return (
@@ -28,11 +38,11 @@ export function PostCard({ post, now }: { post: FeedPost; now: number }) {
       <h2 className="text-lg leading-snug font-extrabold wrap-anywhere text-ink">
         {/* Stretched link: the whole card is tappable, buttons sit above it. */}
         <Link href={href} className="after:absolute after:inset-0 after:rounded-card">
-          {post.title}
+          <Highlight text={post.title} terms={highlight} />
         </Link>
       </h2>
       <p className="mt-1.5 line-clamp-3 text-[0.95rem] leading-relaxed wrap-anywhere text-ink-soft">
-        {post.excerpt}
+        <Highlight text={post.excerpt} terms={highlight} />
       </p>
 
       <div className="-ml-3 mt-3 flex items-center gap-1">

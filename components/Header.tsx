@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { HeaderSearch } from "./HeaderSearch";
 import { PlusIcon } from "./icons";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-espresso/10 bg-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+      <div className="relative mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
         <Link
           href="/"
           className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl"
@@ -26,13 +27,16 @@ export function Header() {
           </span>
         </Link>
 
-        <Link
-          href="/new"
-          className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold px-4 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95"
-        >
-          <PlusIcon size={18} />
-          <span>Create Post</span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-1 md:gap-3">
+          <HeaderSearch />
+          <Link
+            href="/new"
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold px-4 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95"
+          >
+            <PlusIcon size={18} />
+            <span>Create Post</span>
+          </Link>
+        </div>
       </div>
     </header>
   );

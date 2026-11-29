@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { applyTheme, readThemeChoice, saveThemeChoice, subscribeTheme, type ThemeChoice } from "@/lib/theme";
+import {
+  DEFAULT_THEME,
+  applyTheme,
+  readThemeChoice,
+  saveThemeChoice,
+  subscribeTheme,
+  type ThemeChoice,
+} from "@/lib/theme";
 
 const OPTIONS: { value: ThemeChoice; label: string }[] = [
   { value: "light", label: "Light" },
@@ -11,8 +18,8 @@ const OPTIONS: { value: ThemeChoice; label: string }[] = [
 
 /** Footer control: Light / Dark / System. The choice is kept on this device only. */
 export function ThemeToggle() {
-  // Server render can't know the choice; it shows "System" until hydrated.
-  const choice = useSyncExternalStore(subscribeTheme, readThemeChoice, () => "system" as ThemeChoice);
+  // Server render can't know the choice; it shows the default (Light) until hydrated.
+  const choice = useSyncExternalStore(subscribeTheme, readThemeChoice, () => DEFAULT_THEME);
 
   // The head script already applied it; this syncs the browser-UI colour meta.
   useEffect(() => applyTheme(readThemeChoice()), []);

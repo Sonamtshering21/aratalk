@@ -1,8 +1,10 @@
 // Light / Dark / System theme. Client-safe (no server imports).
 //
-// The choice lives in localStorage only. A tiny inline script in <head>
+// New visitors start in Light, whatever the device setting. Choosing Dark or
+// System in the footer toggle is remembered in localStorage (all three choices
+// are stored; nothing stored means Light). A tiny inline script in <head>
 // (THEME_SCRIPT, rendered by app/layout.tsx) applies it before first paint, so
-// there is no flash of the wrong theme; the footer toggle changes it later.
+// there is no flash of the wrong theme.
 
 export type ThemeChoice = "light" | "dark" | "system";
 export const THEME_KEY = "aratalk:theme";
@@ -13,7 +15,10 @@ export const THEME_COLORS = { light: "#f5efe4", dark: "#18110d" } as const;
  * Runs in <head> before anything paints. Kept tiny and dependency-free; every
  * storage access is wrapped because private modes can throw.
  */
-export const THEME_SCRIPT = `(function(){var c="system";try{c=localStorage.getItem(${JSON.stringify(THEME_KEY)})||"system"}catch(e){}var d=c==="dark"||(c!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.style.colorScheme=d?"dark":"light"})()`;
+export const THEME_SCRIPT = `(function(){var c=null;try{c=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}var d=c==="dark"||(c==="system"&&!!window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.style.colorScheme=d?"dark":"light"})()`;
+
+/** Nothing saved (or storage blocked): Light. */
+export const DEFAULT_THEME: ThemeChoice = "light";
 
 function systemPrefersDark(): boolean {
   return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-color-scheme: dark)").matches;
@@ -22,9 +27,9 @@ function systemPrefersDark(): boolean {
 export function readThemeChoice(): ThemeChoice {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return v === "light" || v === "dark" ? v : "system";
+    return v === "light" || v === "dark" || v === "system" ? v : DEFAULT_THEME;
   } catch {
-    return "system";
+    return DEFAULT_THEME;
   }
 }
 
@@ -43,8 +48,8 @@ const listeners = new Set<() => void>();
 
 export function saveThemeChoice(choice: ThemeChoice): void {
   try {
-    if (choice === "system") localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, choice);
+    // Stored explicitly, including "system": nothing stored means Light.
+    localStorage.setItem(THEME_KEY, choice);
   } catch {
     // Storage blocked: the choice still applies to this page.
   }

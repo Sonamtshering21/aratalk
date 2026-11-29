@@ -49,12 +49,9 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-// Browser UI colour per system theme; an explicit Light/Dark choice updates it (lib/theme.ts).
+// Browser UI colour: light by default, like the page; choosing Dark updates it (lib/theme.ts).
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
-  ],
+  themeColor: THEME_COLORS.light,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

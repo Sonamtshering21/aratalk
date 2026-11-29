@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Colour tokens. Light values are the defaults; dark values are set under
- * [data-theme="dark"] (chosen before first paint by the script in
- * app/layout.tsx) and, without JavaScript, by prefers-color-scheme. Every text
- * pair used in the UI meets WCAG AA (4.5:1) in both themes.
+ * Colour tokens. Light values are the defaults (also without JavaScript);
+ * dark values are set under [data-theme="dark"], chosen before first paint by
+ * the script in app/layout.tsx when someone picked Dark (or System on a dark
+ * device). Every text pair used in the UI meets WCAG AA (4.5:1) in both themes.
  *
  * Names keep their role in both themes: `cream` is the page, `card` a raised
  * surface, `ink` body text, `espresso` headings and dark buttons (light in dark
@@ -64,34 +64,6 @@
     --shadow-card: 0 0 0 1px rgb(245 239 228 / 0.07), 0 2px 8px rgb(0 0 0 / 0.3);
     --shadow-card-hover: 0 0 0 1px rgb(245 239 228 / 0.12), 0 6px 20px rgb(0 0 0 / 0.4);
     color-scheme: dark;
-  }
-
-  /* No JavaScript: follow the system setting. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      --color-espresso: #f5efe4;
-      --color-espresso-soft: #e4d8c6;
-      --color-cream: #18110d;
-      --color-cream-deep: #2c211a;
-      --color-gold: #c9935a;
-      --color-gold-deep: #e2b57d;
-      --color-gold-soft: #3d2c1b;
-      --color-card: #241a14;
-      --color-ink: #f2e9dc;
-      --color-ink-soft: #c3b4a2;
-      --color-accent: #d09a5e;
-      --color-accent-hover: #ddb07a;
-      --color-on-accent: #18110d;
-      --color-danger: #fca5a5;
-      --color-danger-soft: #3a1717;
-      --color-danger-strong: #f19393;
-      --color-on-danger: #18110d;
-      --color-success: #86efac;
-      --color-scrim: rgb(0 0 0 / 0.6);
-      --shadow-card: 0 0 0 1px rgb(245 239 228 / 0.07), 0 2px 8px rgb(0 0 0 / 0.3);
-      --shadow-card-hover: 0 0 0 1px rgb(245 239 228 / 0.12), 0 6px 20px rgb(0 0 0 / 0.4);
-      color-scheme: dark;
-    }
   }
 }
 

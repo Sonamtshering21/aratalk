@@ -10,20 +10,23 @@
 // count); API routes, Server Actions (POST), admin and every other request
 // pass straight through and are never cached.
 
-const VERSION = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local";
+// Bump ASSETS_REV when cached files change outside a deploy id (e.g. new
+// icons), so even local/self-hosted builds replace their caches.
+const ASSETS_REV = "2"; // 2: AraTalk logo icons
+const VERSION = `${ASSETS_REV}-${process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`;
 
 const SOURCE = String.raw`
 const VERSION = ${JSON.stringify(VERSION)};
 const SHELL = "aratalk-shell-" + VERSION;
 const STATIC = "aratalk-static-" + VERSION;
 const OFFLINE = "/offline";
-const PRECACHE = [OFFLINE, "/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png"];
+const PRECACHE = [OFFLINE, "/manifest.webmanifest", "/icon.png", "/apple-icon.png", "/icons/logo-192.png", "/icons/logo-512.png"];
 const MAX_STATIC = 150;
 
 const isStatic = (url) =>
   url.pathname.startsWith("/_next/static/") ||
   url.pathname.startsWith("/icons/") ||
-  url.pathname === "/icon.svg" ||
+  url.pathname === "/icon.png" ||
   url.pathname === "/apple-icon.png" ||
   url.pathname === "/manifest.webmanifest";
 

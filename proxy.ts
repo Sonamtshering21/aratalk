@@ -17,7 +17,7 @@ import { prisma } from "@/lib/prisma";
 
 export const config = {
   // PWA files (sw.js, the manifest, install icons) are static: no cookie or checks needed.
-  matcher: ["/((?!_next/|api/|icon|icons/|apple-icon|favicon|robots\\.txt|sitemap\\.xml|sw\\.js|manifest\\.webmanifest).*)"],
+  matcher: ["/((?!_next/|api/|icon|icons/|brand/|apple-icon|favicon|robots\\.txt|sitemap\\.xml|sw\\.js|manifest\\.webmanifest).*)"],
 };
 
 const POST_PATH = /^\/post\/([^/]+)\/?$/;

@@ -18,6 +18,11 @@ const GOLD_SOFT = "#F1E2CF";
 const INK_SOFT = "#6B5E54";
 const TAGLINE = "No names. No shame. Just talk!";
 
+// The AraTalk emblem (from public/brand/logo.png), embedded as a data URL.
+const emblem = readFile(join(process.cwd(), "public/brand/emblem-256.png")).then(
+  (png) => `data:image/png;base64,${png.toString("base64")}`,
+);
+
 // Nunito (the site's font) for Latin text, Noto Serif Tibetan for Dzongkha.
 // Loaded once per server instance; see assets/fonts/README.md.
 const fontDir = join(process.cwd(), "assets/fonts");
@@ -66,22 +71,14 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         {/* Brand */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: 18,
-              background: ESPRESSO,
-              color: GOLD,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 48,
-              fontWeight: 800,
-            }}
-          >
-            A
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+          <img
+            src={await emblem}
+            alt=""
+            width={84}
+            height={84}
+            style={{ borderRadius: 20, border: `2px solid ${GOLD_SOFT}` }}
+          />
           <div style={{ display: "flex", fontSize: 40, fontWeight: 800, color: ESPRESSO }}>
             Ara<span style={{ color: GOLD }}>Talk</span>
           </div>

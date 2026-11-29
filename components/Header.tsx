@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import emblem from "@/public/icons/logo-192.png";
 import { BellLink } from "./BellLink";
 import { HeaderSearch } from "./HeaderSearch";
 import { NotificationBell } from "./NotificationBell";
@@ -14,11 +16,12 @@ export function Header() {
           className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl"
           aria-label="AraTalk home"
         >
+          {/* The AraTalk emblem on the logo's own white, in both themes. */}
           <span
-            className="grid size-10 shrink-0 place-items-center rounded-2xl bg-espresso text-xl shadow-sm transition-transform group-hover:-rotate-6"
+            className="size-10 shrink-0 overflow-hidden rounded-2xl bg-[#fdffff] shadow-sm ring-1 ring-[rgb(52_37_27/0.12)] transition-transform group-hover:-rotate-6"
             aria-hidden="true"
           >
-            🍶
+            <Image src={emblem} alt="" width={40} height={40} priority className="size-full" />
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block text-lg font-extrabold tracking-tight text-espresso">

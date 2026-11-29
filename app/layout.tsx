@@ -20,8 +20,9 @@ const SITE_TITLE = "AraTalk – No names. No shame. Just talk!";
 const SITE_DESCRIPTION =
   "An anonymous, text-only place for Bhutan to talk, like friends sharing a cup of Ara. No sign-up, no names.";
 
-// Icons come from app/icon.svg and app/apple-icon.png (file conventions); the
-// install icons and manifest from app/manifest.ts and public/icons/.
+// Icons come from app/icon.png and app/apple-icon.png (file conventions); the
+// install icons and manifest from app/manifest.ts and public/icons/. All are
+// built from public/brand/logo.png (the emblem, without the wordmark).
 export const metadata: Metadata = {
   // Makes generated image URLs (og:image) absolute, on the canonical domain.
   metadataBase: new URL(SITE_URL),

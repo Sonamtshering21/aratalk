@@ -1,6 +1,7 @@
 // Reads for the admin dashboard. Every query selects explicit public fields:
 // author hashes, reporter hashes, IPs and cookies are never loaded here.
 
+import { connection } from "next/server";
 import { prisma } from "./prisma";
 
 export type AdminItem = {
@@ -96,6 +97,7 @@ const fromComment = (c: CommentRow): AdminItem => ({
 const byNewest = (a: { at: string }, b: { at: string }) => b.at.localeCompare(a.at);
 
 export async function getAdminDashboard(): Promise<AdminDashboard> {
+  await connection(); // request-time only: never prerender the clock
   const readAt = Date.now();
   const [reportedPosts, reportedComments, hiddenPosts, hiddenComments, recentPosts, recentComments] =
     await Promise.all([

@@ -48,7 +48,7 @@ export async function proxy(request: NextRequest) {
   if (ADMIN_PATH.test(pathname)) {
     const allowed = ADMIN_LOGIN_PATH.test(pathname)
       ? adminEnabled()
-      : verifyAdminToken(request.cookies.get(adminCookieName())?.value);
+      : verifyAdminToken(request.cookies.get(adminCookieName())?.value, Date.now());
     // Checked on every request (pages, navigations and server actions alike).
     const res = allowed
       ? NextResponse.next()

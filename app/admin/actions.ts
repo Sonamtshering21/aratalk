@@ -26,7 +26,7 @@ export async function adminLogin(_prev: LoginState, formData: FormData): Promise
     return { error: "Too many attempts. Try again in 15 minutes." };
   }
   const password = formData.get("password");
-  const token = adminEnabled() && typeof password === "string" && passwordMatches(password) ? createAdminToken() : null;
+  const token = adminEnabled() && typeof password === "string" && passwordMatches(password) ? createAdminToken(Date.now()) : null;
   if (!token) return { error: "That password isn't right." };
 
   (await cookies()).set(adminCookie(token));

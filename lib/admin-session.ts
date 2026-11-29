@@ -49,14 +49,15 @@ export function passwordMatches(input: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-export function createAdminToken(now = Date.now()): string | null {
+/** `now` comes from the caller (request time), never a default clock read. */
+export function createAdminToken(now: number): string | null {
   const key = signingKey();
   if (!key) return null;
   const expires = String(now + ADMIN_SESSION_MS);
   return `${expires}.${mac(key, expires).toString("base64url")}`;
 }
 
-export function verifyAdminToken(token: string | undefined, now = Date.now()): boolean {
+export function verifyAdminToken(token: string | undefined, now: number): boolean {
   if (!token) return false;
   const key = signingKey();
   if (!key) return false;

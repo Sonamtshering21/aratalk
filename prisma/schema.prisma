@@ -29,6 +29,8 @@ model Post {
   reportCount  Int       @default(0)
   hidden       Boolean   @default(false)
   createdAt    DateTime  @default(now())
+  /// Set when the author edits the post (allowed in the first 10 minutes).
+  editedAt     DateTime?
   comments     Comment[]
   likes        Like[]
   views        PostView[]
@@ -56,6 +58,8 @@ model Comment {
   reportCount Int           @default(0)
   hidden      Boolean       @default(false)
   createdAt   DateTime      @default(now())
+  /// Set when the author edits the comment (allowed in the first 10 minutes).
+  editedAt    DateTime?
   post        Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
   parent      Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
   replies     Comment[]     @relation("CommentReplies")

@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAdmin } from "@/lib/admin";
+import { deleteCommentInTx, deletePostInTx } from "@/lib/content-delete";
 import {
   adminCookie,
   adminEnabled,
@@ -78,20 +79,9 @@ export async function moderate(input: ModerationInput): Promise<ModerationResult
             await tx.report.deleteMany({ where: { targetType: "POST", targetId: id } });
             await tx.post.update({ where: { id }, data: { reportCount: 0, hidden: false }, select: { id: true } });
             return "Reports cleared. The post stays visible.";
-          case "delete": {
-            const comments = await tx.comment.findMany({ where: { postId: id }, select: { id: true } });
-            await tx.report.deleteMany({
-              where: {
-                OR: [
-                  { targetType: "POST", targetId: id },
-                  { targetType: "COMMENT", targetId: { in: comments.map((c) => c.id) } },
-                ],
-              },
-            });
-            // Comments, likes, views and shares go with it (onDelete: Cascade).
-            await tx.post.delete({ where: { id }, select: { id: true } });
+          case "delete":
+            await deletePostInTx(tx, id);
             return "Post deleted permanently.";
-          }
         }
       }
 
@@ -124,18 +114,9 @@ export async function moderate(input: ModerationInput): Promise<ModerationResult
           if (comment.hidden) await adjustCount(1);
           return "Reports cleared. The comment stays visible.";
         case "delete": {
-          // A top-level comment takes its replies with it (onDelete: Cascade).
-          const replies = comment.parentId
-            ? []
-            : await tx.comment.findMany({ where: { parentId: id }, select: { id: true, hidden: true } });
-          const visibleRemoved = (comment.hidden ? 0 : 1) + replies.filter((r) => !r.hidden).length;
-          await tx.report.deleteMany({
-            where: { targetType: "COMMENT", targetId: { in: [id, ...replies.map((r) => r.id)] } },
-          });
-          await tx.comment.delete({ where: { id }, select: { id: true } });
-          await adjustCount(-visibleRemoved);
-          return replies.length > 0
-            ? `Comment and ${replies.length} ${replies.length === 1 ? "reply" : "replies"} deleted permanently.`
+          const replies = await deleteCommentInTx(tx, comment);
+          return replies > 0
+            ? `Comment and ${replies} ${replies === 1 ? "reply" : "replies"} deleted permanently.`
             : "Comment deleted permanently.";
         }
       }

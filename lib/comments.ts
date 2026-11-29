@@ -15,7 +15,9 @@ export type { CommentItem } from "./comment-types";
 // Comments are always paginated:
 // - top-level comments: 20 per page, newest first (keyset on createdAt, id);
 // - replies: the first 3 come with their thread, then 20 per page, oldest first.
-// authorHash is never selected; a hidden comment's text never leaves the server.
+// authorHash is selected only to compare it with this browser's hash on the
+// server; items carry a `mine` boolean instead. A hidden comment's text never
+// leaves the server.
 
 const fields = {
   id: true,
@@ -24,6 +26,8 @@ const fields = {
   likeCount: true,
   hidden: true,
   createdAt: true,
+  editedAt: true,
+  authorHash: true,
 } as const;
 
 type Row = {
@@ -33,6 +37,8 @@ type Row = {
   likeCount: number;
   hidden: boolean;
   createdAt: Date;
+  editedAt: Date | null;
+  authorHash: string;
 };
 
 // ---------------------------------------------------------------- cursors
@@ -69,13 +75,18 @@ const withMyLike = (viewer: string) =>
 
 type RowWithLike = Row & { likes: { commentId: string }[] };
 
-const toItem = (r: RowWithLike): CommentItem => ({
+const isMine = (r: { authorHash: string }, viewer: string) => viewer !== "" && r.authorHash === viewer;
+
+/** Explicit public fields only: authorHash stays on the server. */
+const toItem = (r: RowWithLike, viewer: string): CommentItem => ({
   id: r.id,
   body: r.body,
   nickname: r.nickname,
   likeCount: r.likeCount,
   createdAt: r.createdAt.toISOString(),
   likedByMe: r.likes.length > 0,
+  mine: isMine(r, viewer),
+  edited: r.editedAt !== null,
 });
 
 // ---------------------------------------------------------------- pages
@@ -115,8 +126,9 @@ export async function getThreadsPage(postId: string, rawCursor: string | null): 
     return {
       id: r.id,
       createdAt: r.createdAt.toISOString(),
-      comment: r.hidden ? null : toItem(r),
-      replies: r.replies.map(toItem),
+      comment: r.hidden ? null : toItem(r, viewer),
+      hiddenMine: r.hidden && isMine(r, viewer),
+      replies: r.replies.map((reply) => toItem(reply, viewer)),
       replyCount: r._count.replies,
       repliesCursor: last && r._count.replies > r.replies.length ? encode(last) : null,
     };
@@ -141,7 +153,7 @@ export async function getRepliesPage(parentId: string, rawCursor: string | null)
   const page = rows.slice(0, REPLIES_PAGE_SIZE);
   const tail = page[page.length - 1];
   return {
-    replies: page.map(toItem),
+    replies: page.map((r) => toItem(r, viewer)),
     nextCursor: rows.length > REPLIES_PAGE_SIZE && tail ? encode(tail) : null,
   };
 }

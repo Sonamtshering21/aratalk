@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { CommentForm } from "@/components/CommentForm";
 import { CommentsSection } from "@/components/CommentsSection";
 import { LikeButton } from "@/components/LikeButton";
+import { OwnPost } from "@/components/OwnPost";
 import { ReportButton } from "@/components/ReportButton";
 import { ViewCounter } from "@/components/ViewCounter";
 import { ShareButton } from "@/components/ShareButton";
@@ -62,56 +63,83 @@ async function PostDetail({ id }: { id: string }) {
   if (!data) notFound();
   const { post, comments, readAt: now } = data;
 
+  const meta = (
+    <div className="mb-4 flex items-center gap-3 text-sm">
+      <Avatar nickname={post.nickname} size="md" />
+      <div className="min-w-0">
+        <p className="truncate font-bold text-espresso">{post.nickname}</p>
+        <p className="text-ink-soft">
+          <time dateTime={post.createdAt.toISOString()}>{timeAgo(post.createdAt, now)}</time>
+          {post.edited && <span> · edited</span>}
+        </p>
+      </div>
+    </div>
+  );
+  const content = (
+    <>
+      <h1 className="text-2xl leading-tight font-extrabold tracking-tight break-words text-ink sm:text-3xl">
+        {post.title}
+      </h1>
+      <p className="mt-4 text-[1.05rem] leading-relaxed break-words whitespace-pre-wrap text-ink">
+        {post.body}
+      </p>
+    </>
+  );
+  const footer = (
+    <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-espresso/10 pt-3">
+      <div className="-ml-3 flex flex-wrap items-center gap-1">
+        <LikeButton
+          id={post.id}
+          initialLiked={post.likedByMe}
+          initialCount={post.likeCount}
+          size="md"
+        />
+        <a
+          href="#comments"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
+        >
+          <ChatIcon size={22} />
+          <span className="tabular-nums">{formatCount(post.commentCount)}</span>
+          <span className="sr-only">comments</span>
+        </a>
+        <ShareButton
+          postId={post.id}
+          title={post.title}
+          excerpt={excerpt(post.body, 140)}
+          initialCount={post.shareCount}
+          initialShared={post.sharedByMe}
+          size="md"
+        />
+        <ViewCounter postId={post.id} initialCount={post.viewCount} />
+      </div>
+      <div className="ml-auto">
+        <ReportButton targetType="POST" targetId={post.id} hiddenRedirect="/" />
+      </div>
+    </div>
+  );
+
   return (
     <>
       <article className="rounded-card bg-card p-5 shadow-card sm:p-7">
-        <div className="mb-4 flex items-center gap-3 text-sm">
-          <Avatar nickname={post.nickname} size="md" />
-          <div className="min-w-0">
-            <p className="truncate font-bold text-espresso">{post.nickname}</p>
-            <time dateTime={post.createdAt.toISOString()} className="text-ink-soft">
-              {timeAgo(post.createdAt, now)}
-            </time>
-          </div>
-        </div>
-
-        <h1 className="text-2xl leading-tight font-extrabold tracking-tight break-words text-ink sm:text-3xl">
-          {post.title}
-        </h1>
-        <p className="mt-4 text-[1.05rem] leading-relaxed break-words whitespace-pre-wrap text-ink">
-          {post.body}
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-espresso/10 pt-3">
-          <div className="-ml-3 flex flex-wrap items-center gap-1">
-            <LikeButton
-              id={post.id}
-              initialLiked={post.likedByMe}
-              initialCount={post.likeCount}
-              size="md"
-            />
-            <a
-              href="#comments"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
-            >
-              <ChatIcon size={22} />
-              <span className="tabular-nums">{formatCount(post.commentCount)}</span>
-              <span className="sr-only">comments</span>
-            </a>
-            <ShareButton
-              postId={post.id}
-              title={post.title}
-              excerpt={excerpt(post.body, 140)}
-              initialCount={post.shareCount}
-              initialShared={post.sharedByMe}
-              size="md"
-            />
-            <ViewCounter postId={post.id} initialCount={post.viewCount} />
-          </div>
-          <div className="ml-auto">
-            <ReportButton targetType="POST" targetId={post.id} hiddenRedirect="/" />
-          </div>
-        </div>
+        {post.mine ? (
+          // Your own post: adds the "⋯" menu (edit for 10 minutes, delete).
+          <OwnPost
+            id={post.id}
+            title={post.title}
+            body={post.body}
+            createdAt={post.createdAt.toISOString()}
+            now={now}
+            meta={meta}
+            content={content}
+            footer={footer}
+          />
+        ) : (
+          <>
+            {meta}
+            {content}
+            {footer}
+          </>
+        )}
       </article>
 
       <section id="comments" className="mt-8 scroll-mt-24">

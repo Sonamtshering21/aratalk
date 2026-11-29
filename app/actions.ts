@@ -4,6 +4,8 @@ import { Prisma } from "@prisma/client";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isCrawler } from "@/lib/bots";
+import { deleteCommentInTx, deletePostInTx } from "@/lib/content-delete";
+import { EDIT_WINDOW_MS } from "@/lib/ownership";
 import type { CommentItem } from "@/lib/comment-types";
 import { prisma } from "@/lib/prisma";
 import { hashedIp, requireIdentity, type Identity } from "@/lib/identity";
@@ -276,7 +278,7 @@ export async function addComment(
   ]);
 
   const reply: CommentItem | undefined = topLevelId
-    ? { ...created, createdAt: created.createdAt.toISOString(), likedByMe: false }
+    ? { ...created, createdAt: created.createdAt.toISOString(), likedByMe: false, mine: true, edited: false }
     : undefined;
   return { ok: true, nonce: Date.now(), reply };
 }
@@ -366,4 +368,140 @@ export async function reportContent(input: {
     }
     throw e;
   }
+}
+
+// ---------------------------------------------------------------- your own posts and comments
+//
+// The author is whoever has the same anonymous identity hash that created the
+// item. Checked here, on the server, inside the same statement that changes it;
+// the browser only ever gets a `mine` flag. Edits are allowed for 10 minutes
+// and never on content hidden by reports. Deletes are allowed any time.
+
+export type OwnResult = { ok: true } | { ok: false; error: string; status?: DeniedStatus };
+export type EditCommentResult =
+  | { ok: true; body: string }
+  | { ok: false; error: string; status?: DeniedStatus };
+
+const NOT_YOURS = "You can only change your own posts and comments.";
+const EDIT_CLOSED = "Editing is only possible in the first 10 minutes.";
+const HIDDEN_NO_EDIT = "This was hidden after reports, so it can't be edited. You can still delete it.";
+
+/** Why an edit was refused, for a row that didn't match the edit conditions. */
+function editRefusal(row: { authorHash: string; hidden: boolean; createdAt: Date } | null, me: Identity, now: number): string {
+  if (!row) return "This no longer exists.";
+  if (row.authorHash !== me.hash) return NOT_YOURS;
+  if (row.hidden) return HIDDEN_NO_EDIT;
+  if (now - row.createdAt.getTime() > EDIT_WINDOW_MS) return EDIT_CLOSED;
+  return "Couldn't save your changes. Please try again.";
+}
+
+export async function editPost(postId: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  const id = idSchema.safeParse(postId);
+  if (!id.success) return { error: "Post not found." };
+
+  // Same rules as creating a post.
+  const parsed = postSchema.safeParse({ title: field(formData, "title"), body: field(formData, "body") });
+  if (!parsed.success) return { error: firstError(parsed.error) };
+  const { title, body } = parsed.data;
+  if (countLinks(title) + countLinks(body) > MAX_LINKS) {
+    return { error: `Please keep it to ${MAX_LINKS} links or fewer.` };
+  }
+
+  const me = await writer();
+  if (isDenied(me)) return me;
+  const now = Date.now();
+  const [allowed, duplicate] = await Promise.all([
+    withinLimit("edit", me),
+    prisma.post.findFirst({
+      where: { title, body, id: { not: id.data }, createdAt: { gte: new Date(now - DUPLICATE_WINDOW_MS) } },
+      select: { id: true },
+    }),
+  ]);
+  if (!allowed) return deny(429);
+  if (duplicate) return { error: "This exact post was already shared in the last hour." };
+
+  // Owner, visible and inside the window: checked and applied in one statement.
+  const { count } = await prisma.post.updateMany({
+    where: { id: id.data, authorHash: me.hash, hidden: false, createdAt: { gte: new Date(now - EDIT_WINDOW_MS) } },
+    data: { title, body, editedAt: new Date(now) },
+  });
+  if (count === 0) {
+    const row = await prisma.post.findUnique({
+      where: { id: id.data },
+      select: { authorHash: true, hidden: true, createdAt: true },
+    });
+    return { error: editRefusal(row, me, now) };
+  }
+  return { ok: true, nonce: now };
+}
+
+export async function editComment(commentId: string, rawBody: string): Promise<EditCommentResult> {
+  const id = idSchema.safeParse(commentId);
+  if (!id.success) return { ok: false, error: "That comment no longer exists." };
+
+  // Same rules as writing a comment.
+  const parsed = commentSchema.safeParse({ body: typeof rawBody === "string" ? rawBody : "" });
+  if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
+  const { body } = parsed.data;
+  if (countLinks(body) > MAX_LINKS) return { ok: false, error: `Please keep it to ${MAX_LINKS} links or fewer.` };
+
+  const me = await writer();
+  if (isDenied(me)) return { ok: false, ...me };
+  if (!(await withinLimit("edit", me))) return { ok: false, ...deny(429) };
+
+  const now = Date.now();
+  const { count } = await prisma.comment.updateMany({
+    where: {
+      id: id.data,
+      authorHash: me.hash,
+      hidden: false,
+      post: { hidden: false },
+      createdAt: { gte: new Date(now - EDIT_WINDOW_MS) },
+    },
+    data: { body, editedAt: new Date(now) },
+  });
+  if (count === 0) {
+    const row = await prisma.comment.findUnique({
+      where: { id: id.data },
+      select: { authorHash: true, hidden: true, createdAt: true },
+    });
+    return { ok: false, error: editRefusal(row, me, now) };
+  }
+  return { ok: true, body };
+}
+
+export async function deleteOwnPost(postId: string): Promise<OwnResult> {
+  const id = idSchema.safeParse(postId);
+  if (!id.success) return { ok: false, error: "Post not found." };
+  const me = await writer();
+  if (isDenied(me)) return { ok: false, ...me };
+  if (!(await withinLimit("delete", me))) return { ok: false, ...deny(429) };
+
+  const deleted = await prisma.$transaction(async (tx) => {
+    // Hidden posts can be deleted by their author too.
+    const post = await tx.post.findFirst({ where: { id: id.data, authorHash: me.hash }, select: { id: true } });
+    if (!post) return false;
+    await deletePostInTx(tx, post.id);
+    return true;
+  });
+  return deleted ? { ok: true } : { ok: false, error: NOT_YOURS };
+}
+
+export async function deleteOwnComment(commentId: string): Promise<OwnResult> {
+  const id = idSchema.safeParse(commentId);
+  if (!id.success) return { ok: false, error: "That comment no longer exists." };
+  const me = await writer();
+  if (isDenied(me)) return { ok: false, ...me };
+  if (!(await withinLimit("delete", me))) return { ok: false, ...deny(429) };
+
+  const deleted = await prisma.$transaction(async (tx) => {
+    const comment = await tx.comment.findFirst({
+      where: { id: id.data, authorHash: me.hash },
+      select: { id: true, postId: true, parentId: true, hidden: true },
+    });
+    if (!comment) return false;
+    await deleteCommentInTx(tx, comment);
+    return true;
+  });
+  return deleted ? { ok: true } : { ok: false, error: NOT_YOURS };
 }

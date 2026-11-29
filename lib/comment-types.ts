@@ -12,6 +12,10 @@ export type CommentItem = {
   likeCount: number;
   createdAt: string;
   likedByMe: boolean;
+  /** Written by this browser (decided on the server; no hashes are sent). */
+  mine: boolean;
+  /** Edited by its author after posting. */
+  edited: boolean;
 };
 
 /** A top-level comment with a preview of its replies. `comment` is null when hidden. */
@@ -20,6 +24,8 @@ export type ThreadItem = {
   /** When the top-level comment was posted (kept even when it is hidden). */
   createdAt: string;
   comment: CommentItem | null;
+  /** The hidden top-level comment was written by this browser (it may delete it, not edit it). */
+  hiddenMine: boolean;
   /** The first few visible replies, oldest first. */
   replies: CommentItem[];
   /** Total visible replies. */

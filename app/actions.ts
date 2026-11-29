@@ -301,11 +301,15 @@ export async function reportContent(input: {
   if (!(await withinLimit("report", me))) return { ok: false, ...deny(429) };
 
   try {
-    const hidden = await prisma.$transaction(async (tx) => {
-      await tx.report.create({
-        data: { targetType, targetId, userHash: me.hash, reason },
-        select: { id: true },
+    const outcome = await prisma.$transaction(async (tx): Promise<"duplicate" | boolean> => {
+      // ON CONFLICT DO NOTHING on (targetType, targetId, userHash): a repeat
+      // report from the same browser inserts nothing and raises no error, so
+      // the count stays put and nothing is logged. Atomic, so double taps are safe.
+      const { count } = await tx.report.createMany({
+        data: [{ targetType, targetId, userHash: me.hash, reason }],
+        skipDuplicates: true,
       });
+      if (count === 0) return "duplicate";
 
       if (targetType === "POST") {
         const post = await tx.post.update({
@@ -345,6 +349,10 @@ export async function reportContent(input: {
       return comment.hidden;
     });
 
+    if (outcome === "duplicate") {
+      return { ok: true, hidden: false, message: "You've already reported this. Thank you." };
+    }
+    const hidden = outcome;
     return {
       ok: true,
       hidden,
@@ -353,11 +361,8 @@ export async function reportContent(input: {
         : "Thanks for letting us know. We'll take a look.",
     };
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError) {
-      if (e.code === "P2002") {
-        return { ok: true, hidden: false, message: "You've already reported this. Thank you." };
-      }
-      if (e.code === "P2025") return { ok: false, error: "That content no longer exists." };
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2025") {
+      return { ok: false, error: "That content no longer exists." };
     }
     throw e;
   }

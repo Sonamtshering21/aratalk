@@ -87,3 +87,19 @@ export async function rateLimit(
     return count <= r.max;
   });
 }
+
+/** Admin login attempts: 5 per 15 minutes per IP (there is no browser id to key on). */
+export const ADMIN_LOGIN_LIMIT = { max: 5, windowMs: 15 * MINUTE } satisfies Rule;
+
+/** One IP-keyed counter. Every attempt counts, right or wrong. */
+export async function rateLimitAdminLogin(ipHash: string): Promise<boolean> {
+  const { max, windowMs } = ADMIN_LOGIN_LIMIT;
+  const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs).toISOString();
+  const [row] = await prisma.$queryRaw<{ count: number }[]>`
+    INSERT INTO "RateLimit" ("key", "windowStart", "count")
+    VALUES (${`admin-login:ip:${ipHash}`}, ${windowStart}::timestamp, 1)
+    ON CONFLICT ("key", "windowStart")
+    DO UPDATE SET "count" = "RateLimit"."count" + 1
+    RETURNING "count"`;
+  return (row?.count ?? Infinity) <= max;
+}

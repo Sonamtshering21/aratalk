@@ -45,6 +45,7 @@ Built with Next.js 16 (App Router, Cache Components), Tailwind CSS 4, Prisma 6 a
 | `DATABASE_URL`    | PostgreSQL connection string used by the app. On Neon, use the pooled one.                                      |
 | `DIRECT_URL`      | Direct (non-pooled) connection string used by `prisma migrate`. Locally, `"${DATABASE_URL}"` is fine.           |
 | `IDENTITY_SECRET` | Salts the anonymous identity hash; at least 32 characters in production. Changing it gives every visitor a new identity. |
+| `ADMIN_PASSWORD`  | Password for the private moderation page (`/admin/login`), 24+ characters. Leave it unset to switch the admin area off. Changing it signs out every admin session. |
 | `NEXT_PUBLIC_SITE_URL`| Optional: public address used in share links and link previews. Defaults to `https://aratalk.vercel.app`; set it if you add a custom domain (it is baked in at build time, so redeploy after changing it). |
 | `DATABASE_POOL_SIZE`| Optional: database connections per server instance (default 5). |
 | `SEED_EXTRA_POSTS`| Optional, seed only: adds filler posts.                                                                         |
@@ -82,6 +83,7 @@ Generate a secret with `node -e "console.log(require('crypto').randomBytes(48).t
    | `DATABASE_URL`    | Neon pooled connection string                                            |
    | `DIRECT_URL`      | Neon direct connection string                                            |
    | `IDENTITY_SECRET` | New random value: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+   | `ADMIN_PASSWORD`  | Another new random value, 24+ characters: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`. Keep it in a password manager. |
 
    Use a different `IDENTITY_SECRET` from local development. For **Preview** deployments, either leave these unset or point them at a separate Neon branch. Every build runs `prisma migrate deploy`, so previews that share production's variables migrate the production database.
 4. **Deploy.** The build applies pending migrations to Neon, then builds the app.
@@ -111,11 +113,22 @@ Generate a secret with `node -e "console.log(require('crypto').randomBytes(48).t
 - **Security headers.** These are set in `next.config.ts`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY` and `Permissions-Policy`.
 - **Missing or hidden posts return a real `404`.** Cache Components streams the page shell with a `200` before the page knows the post is gone, so `proxy.ts` checks the post id first.
 
+## Admin moderation page
+
+A private page for one moderator; there are no user accounts.
+
+- **Log in** at `/admin/login` with `ADMIN_PASSWORD`. It isn't linked anywhere, so bookmark it. A successful login sets an `httpOnly`, `sameSite=strict` session cookie (`secure` and `__Host-` prefixed in production), signed with `IDENTITY_SECRET`, that expires after 12 hours. **Log out** is at the top of the page.
+- **Hidden from everyone else:** without a valid session, `/admin` and every path under it (apart from the login page) return the site's normal 404 page with a real `404` status. If `ADMIN_PASSWORD` is unset or shorter than 24 characters, the login page returns 404 too. All `/admin` responses send `X-Robots-Tag: noindex` and are never cached.
+- **Login limit:** 5 attempts per 15 minutes per IP, right or wrong.
+- **Sections:** *Reported* (visible items with at least one report, with each report's reason), *Hidden* (auto-hidden after 5 reports, or hidden by you) and *Recent* (the latest 50 posts and comments).
+- **Actions:** *Hide*, *Unhide*, *Dismiss reports* (deletes the reports, resets the count and makes the item visible) and *Delete* (asks for confirmation; deleting a post also deletes its comments, and deleting a comment deletes its replies).
+- **Privacy:** the page shows only nickname, text, time and report reasons. Author and reporter hashes, IPs and cookies are never loaded into it.
+
 ## How it works
 
 - **Anonymous identity:** on the first like, post, comment or report, the server sets an httpOnly cookie holding a random UUID. Only `sha256(uuid + IDENTITY_SECRET)` is stored. The nickname (e.g. "Anonymous Takin") is derived from that hash. Neither the UUID nor the hash is ever sent to the browser.
 - **Writes:** all writes are Server Actions in `app/actions.ts`. Reads are in `lib/queries.ts` and always `select` explicit public fields.
-- **Moderation:** any content reported 5 times is hidden automatically. Posts and comments have a hidden honeypot field; submissions that fill it are silently ignored. Posts are limited to 2 links, and an identical post within 1 hour is blocked.
+- **Moderation:** any content reported 5 times is hidden automatically. The moderator reviews it on the admin page (below). Posts and comments have a hidden honeypot field; submissions that fill it are silently ignored. Posts are limited to 2 links, and an identical post within 1 hour is blocked.
 - **Write protection:** every write (post, comment, like, report, view batch) is checked on the server:
   - **Real browsers only:** the user-agent filter (`lib/bots.ts`) blocks crawlers, scripts and headless browsers. In-app browsers (Telegram, Discord, Facebook, Messenger, Instagram, WhatsApp) and phone models with "bot" in their name are allowed.
   - **Cookie required:** the anonymous browser cookie is issued when a page loads (`proxy.ts`). Writes without it are ignored.

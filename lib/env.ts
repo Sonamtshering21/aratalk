@@ -2,6 +2,8 @@
 // (instrumentation.ts) so a misconfigured deploy fails loudly instead of
 // erroring on the first request that happens to need a value.
 
+import { MIN_ADMIN_PASSWORD_LENGTH } from "./admin-session";
+
 const MIN_SECRET_LENGTH = 32;
 
 export function missingProductionEnv(env: NodeJS.ProcessEnv = process.env): string[] {
@@ -30,6 +32,14 @@ export function productionEnvWarnings(env: NodeJS.ProcessEnv = process.env): str
     }
   } catch {
     // Missing/malformed URL is reported by assertProductionEnv.
+  }
+  const admin = env.ADMIN_PASSWORD ?? "";
+  if (admin.length < MIN_ADMIN_PASSWORD_LENGTH) {
+    warnings.push(
+      admin
+        ? `ADMIN_PASSWORD is shorter than ${MIN_ADMIN_PASSWORD_LENGTH} characters, so the admin area is switched off.`
+        : "ADMIN_PASSWORD is not set, so the admin area (/admin) is switched off.",
+    );
   }
   return warnings;
 }

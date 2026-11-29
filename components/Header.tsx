@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { BellLink } from "./BellLink";
 import { HeaderSearch } from "./HeaderSearch";
+import { NotificationBell } from "./NotificationBell";
 import { PlusIcon } from "./icons";
 
 export function Header() {
@@ -29,12 +32,18 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-1 md:gap-3">
           <HeaderSearch />
+          {/* The unread count is read at request time, so it streams in. */}
+          <Suspense fallback={<BellLink initial={0} />}>
+            <NotificationBell />
+          </Suspense>
           <Link
             href="/new"
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-gold px-4 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95"
+            aria-label="Create Post"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gold px-3 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 min-[360px]:px-4"
           >
             <PlusIcon size={18} />
-            <span>Create Post</span>
+            {/* Icon only on the narrowest phones, to leave room for the bell. */}
+            <span className="max-[359px]:sr-only">Create Post</span>
           </Link>
         </div>
       </div>

@@ -16,25 +16,26 @@ datasource db {
 }
 
 model Post {
-  id           String    @id @default(cuid())
-  title        String    @db.VarChar(120)
-  body         String    @db.Text
-  nickname     String    @db.VarChar(60)
+  id            String         @id @default(cuid())
+  title         String         @db.VarChar(120)
+  body          String         @db.Text
+  nickname      String         @db.VarChar(60)
   /// sha256(cookie uuid + IDENTITY_SECRET). Never select this for the client.
-  authorHash   String    @db.Char(64)
-  likeCount    Int       @default(0)
-  commentCount Int       @default(0)
-  viewCount    Int       @default(0)
-  shareCount   Int       @default(0)
-  reportCount  Int       @default(0)
-  hidden       Boolean   @default(false)
-  createdAt    DateTime  @default(now())
+  authorHash    String         @db.Char(64)
+  likeCount     Int            @default(0)
+  commentCount  Int            @default(0)
+  viewCount     Int            @default(0)
+  shareCount    Int            @default(0)
+  reportCount   Int            @default(0)
+  hidden        Boolean        @default(false)
+  createdAt     DateTime       @default(now())
   /// Set when the author edits the post (allowed in the first 10 minutes).
-  editedAt     DateTime?
-  comments     Comment[]
-  likes        Like[]
-  views        PostView[]
-  shares       PostShare[]
+  editedAt      DateTime?
+  comments      Comment[]
+  likes         Like[]
+  views         PostView[]
+  shares        PostShare[]
+  notifications Notification[]
 
   @@index([hidden, createdAt])
   @@index([authorHash, createdAt])
@@ -47,23 +48,24 @@ model Post {
 }
 
 model Comment {
-  id          String        @id @default(cuid())
-  postId      String
+  id            String         @id @default(cuid())
+  postId        String
   /// Top-level comment this replies to. Replies are one level deep only.
-  parentId    String?
-  body        String        @db.Text
-  nickname    String        @db.VarChar(60)
-  authorHash  String        @db.Char(64)
-  likeCount   Int           @default(0)
-  reportCount Int           @default(0)
-  hidden      Boolean       @default(false)
-  createdAt   DateTime      @default(now())
+  parentId      String?
+  body          String         @db.Text
+  nickname      String         @db.VarChar(60)
+  authorHash    String         @db.Char(64)
+  likeCount     Int            @default(0)
+  reportCount   Int            @default(0)
+  hidden        Boolean        @default(false)
+  createdAt     DateTime       @default(now())
   /// Set when the author edits the comment (allowed in the first 10 minutes).
-  editedAt    DateTime?
-  post        Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
-  parent      Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
-  replies     Comment[]     @relation("CommentReplies")
-  likes       CommentLike[]
+  editedAt      DateTime?
+  post          Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent        Comment?       @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies       Comment[]      @relation("CommentReplies")
+  likes         CommentLike[]
+  notifications Notification[]
 
   @@index([postId, hidden, createdAt])
   @@index([parentId])
@@ -129,6 +131,43 @@ model MonthlyVisitor {
   createdAt DateTime @default(now())
 
   @@id([month, userHash])
+}
+
+enum NotificationType {
+  /// Someone commented on (or replied under) your post.
+  COMMENT
+  /// Someone replied to your comment.
+  REPLY
+  POST_LIKE
+  COMMENT_LIKE
+}
+
+/// "Someone replied / liked" notices for an anonymous browser (no accounts).
+/// Only hashes identify people; they never leave the server. Removed with the
+/// post or comment (cascade) and when it is hidden; rows older than 30 days are
+/// pruned. Likes are one row per liker and are grouped when shown.
+model Notification {
+  id            String           @id @default(cuid())
+  /// Who gets it: the post/comment author's identity hash.
+  recipientHash String           @db.Char(64)
+  type          NotificationType
+  postId        String
+  /// The new comment/reply (COMMENT, REPLY) or the liked comment (COMMENT_LIKE).
+  commentId     String?
+  /// Who did it, as shown ("Anonymous Yak").
+  actorNickname String           @db.VarChar(60)
+  /// Who did it, server-side only: one like per person, and unlike removes it.
+  actorHash     String           @db.Char(64)
+  createdAt     DateTime         @default(now())
+  readAt        DateTime?
+  post          Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment       Comment?         @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([recipientHash, readAt])
+  @@index([recipientHash, createdAt])
+  @@index([postId])
+  @@index([commentId])
+  @@index([createdAt])
 }
 
 enum ReportTarget {

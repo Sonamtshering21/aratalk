@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isAdmin } from "@/lib/admin";
 import { deleteCommentInTx, deletePostInTx } from "@/lib/content-delete";
+import { removeForComment, removeForPost } from "@/lib/notifications";
 import {
   adminCookie,
   adminEnabled,
@@ -71,6 +72,7 @@ export async function moderate(input: ModerationInput): Promise<ModerationResult
         switch (action) {
           case "hide":
             await tx.post.update({ where: { id }, data: { hidden: true }, select: { id: true } });
+            await removeForPost(id, tx);
             return "Post hidden.";
           case "unhide":
             await tx.post.update({ where: { id }, data: { hidden: false }, select: { id: true } });
@@ -100,6 +102,7 @@ export async function moderate(input: ModerationInput): Promise<ModerationResult
           if (!comment.hidden) {
             await tx.comment.update({ where: { id }, data: { hidden: true }, select: { id: true } });
             await adjustCount(-1);
+            await removeForComment(id, tx);
           }
           return "Comment hidden.";
         case "unhide":

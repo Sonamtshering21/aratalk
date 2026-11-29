@@ -65,7 +65,7 @@ Generate a secret with `node -e "console.log(require('crypto').randomBytes(48).t
 | `npm run build`      | Production build                                         |
 | `npm start`          | Run the production build                                 |
 | `npm run lint`       | ESLint                                                   |
-| `npm test`           | Run the tests in `tests/` against a running server (`npm run dev` first; `TEST_BASE_URL` for another address). They use the database in `.env` and clean up after themselves |
+| `npm test`           | Run the tests in `tests/` (forged edits/deletes, notifications) against a running server (`npm run dev` first; `TEST_BASE_URL` for another address). They use the database in `.env` and clean up after themselves |
 
 `npm run vercel-build` runs `prisma migrate deploy` and then `next build`. Vercel runs it automatically.
 
@@ -133,7 +133,7 @@ A private page for one moderator; there are no user accounts.
 - **Write protection:** every write (post, comment, like, report, view batch) is checked on the server:
   - **Real browsers only:** the user-agent filter (`lib/bots.ts`) blocks crawlers, scripts and headless browsers. In-app browsers (Telegram, Discord, Facebook, Messenger, Instagram, WhatsApp) and phone models with "bot" in their name are allowed.
   - **Cookie required:** the anonymous browser cookie is issued when a page loads (`proxy.ts`). Writes without it are ignored.
-  - **Rate limits:** stored in Postgres. Per browser ID: 1 post/min, 1 comment per 20 s, 30 likes/min, 1 view batch per 10 s, 10 reports/hour, 30 searches/min, 5 edits/min, 10 deletes/min. Per IP, 10× those limits plus 100 posts per day. Mobile carriers share IPs, so the per-browser limits do most of the work and the per-IP limits only stop large-scale abuse. `/api/views` answers `429`. Server Actions can't set an HTTP status, so they return `status: 429` in their result and the page shows a "slow down" message.
+  - **Rate limits:** stored in Postgres. Per browser ID: 1 post/min, 1 comment per 20 s, 30 likes/min, 1 view batch per 10 s, 10 reports/hour, 30 searches/min, 5 edits/min, 10 deletes/min, 60 notification "mark read"s/min. Per IP, 10× those limits plus 100 posts per day. Mobile carriers share IPs, so the per-browser limits do most of the work and the per-IP limits only stop large-scale abuse. `/api/views` answers `429`. Server Actions can't set an HTTP status, so they return `status: 429` in their result and the page shows a "slow down" message.
   - **Input limits:** title 120, description 2000, comment 1000 characters; view batches of at most 50 post IDs.
 - **Sharing:** the Share button opens the phone's native share sheet (`navigator.share`). Where that isn't available, it opens a small sheet with Copy link, Telegram, WhatsApp, Facebook, Messenger (an app link on phones; on desktop it copies the link) and X. A share counts once per browser per post (`PostShare`, `Post.shareCount`), when native sharing completes, a target is tapped, or the link is copied. Cancelled native shares don't count. Shares add a small factor (0.5 each) to the Trending score.
 - **Visitor stats:** the home page shows "🟢 12 reading now · 👀 1.2K visitors this month".
@@ -148,6 +148,10 @@ A private page for one moderator; there are no user accounts.
 - **Your own posts and comments:** whoever created a post or comment (the same anonymous identity hash) gets a "⋯" menu on it. Ownership is checked on the server; the page only receives a `mine` flag, never a hash.
   - **Delete:** any time, after a confirm step. Deleting a post removes its comments; deleting a comment removes its replies; comment counts are adjusted. After deleting a post you're taken back to the feed. The moderator's delete (admin page) uses the same code (`lib/content-delete.ts`).
   - **Edit:** title/description or comment text, within 10 minutes of posting, with the same validation, 2-link limit and duplicate-post rule as creating. Edited items show "edited". After 10 minutes the Edit option disappears, and the server refuses late edits too. Content hidden by reports can be deleted by its author but not edited.
+- **Notifications:** the 🔔 in the header shows unread notifications (badge up to "9+"); `/notifications` lists them, newest first, 20 per page.
+  - **What notifies you:** a comment on your post, a reply to your comment, and likes on your post or comment (grouped: "5 people liked your post"). Never your own actions; a crawler can't trigger any (writes refuse crawlers).
+  - **Storage:** a `Notification` row per event (recipient and actor identity hashes stay on the server). Likes are one row per liker, so unliking takes yours back and nobody is counted twice. Rows are deleted with their post or comment, and when it's hidden (by reports or the moderator); rows older than 30 days are pruned now and then.
+  - **No extra polling:** the unread count comes back in the existing `/api/presence` heartbeat (about once a minute while the tab is visible) and is rendered on full page loads. Opening an item marks it read; "Mark all as read" clears the rest.
 - **Search:** the header has a search box (on phones, a search icon that opens a full-width bar); results are at `/search?q=…`, so they can be shared.
   - **What's searched:** post titles and text, never comments or hidden posts. Queries are 2–100 characters.
   - **How it matches:** Postgres full-text search with the `simple` configuration (no stemming or stop words, so romanised Bhutanese words and Dzongkha match as written; every word matches as a prefix), plus `pg_trgm` for partial words (`ILIKE`) and typos (word similarity). Ranked by relevance (title matches first), then newest.

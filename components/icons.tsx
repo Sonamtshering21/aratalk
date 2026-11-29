@@ -194,3 +194,12 @@ export function MoreIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function BellIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M6 9.5a6 6 0 0 1 12 0c0 4.5 1.8 6 2.5 7H3.5C4.2 15.5 6 14 6 9.5Z" />
+      <path d="M10 19.5a2 2 0 0 0 4 0" />
+    </Svg>
+  );
+}

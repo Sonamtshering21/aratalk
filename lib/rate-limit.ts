@@ -23,6 +23,7 @@ export const LIMITS = {
   search: { max: 30, windowMs: MINUTE }, // page loads and "load more" both count
   edit: { max: 5, windowMs: MINUTE }, // editing your own post or comment
   delete: { max: 10, windowMs: MINUTE }, // deleting your own post or comment
+  notifications: { max: 60, windowMs: MINUTE }, // marking notifications read
   // Heartbeats (~1/min/tab). Idempotent per browser; a whole carrier NAT can
   // share one IP, so the per-IP allowance is much looser than for writes.
   presence: { max: 3, windowMs: MINUTE, ipFactor: 100 },

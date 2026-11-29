@@ -6,6 +6,16 @@ import { redirect } from "next/navigation";
 import { isCrawler } from "@/lib/bots";
 import { deleteCommentInTx, deletePostInTx } from "@/lib/content-delete";
 import { EDIT_WINDOW_MS } from "@/lib/ownership";
+import {
+  markAllRead,
+  markRead,
+  notify,
+  notifyLike,
+  removeForComment,
+  removeForPost,
+  removeLikeNotification,
+  unreadCount,
+} from "@/lib/notifications";
 import type { CommentItem } from "@/lib/comment-types";
 import { prisma } from "@/lib/prisma";
 import { hashedIp, requireIdentity, type Identity } from "@/lib/identity";
@@ -121,14 +131,14 @@ export async function toggleLike(postId: string): Promise<LikeResult> {
   // Independent checks, one round trip.
   const [allowed, post] = await Promise.all([
     withinLimit("like", me),
-    prisma.post.findFirst({ where: { id: id.data, hidden: false }, select: { id: true } }),
+    prisma.post.findFirst({ where: { id: id.data, hidden: false }, select: { id: true, authorHash: true } }),
   ]);
   if (!allowed) return { ok: false, ...deny(429) };
   if (!post) return { ok: false, error: "Post not found." };
 
   // Toggle in one atomic statement: remove the like if it exists, otherwise add
   // it, and move the counter by the same amount.
-  const [r] = await prisma.$queryRaw<{ deleted: number; likeCount: number }[]>`
+  const [r] = await prisma.$queryRaw<{ deleted: number; inserted: number; likeCount: number }[]>`
     WITH del AS (
       DELETE FROM "Like" WHERE "postId" = ${post.id} AND "userHash" = ${me.hash} RETURNING 1
     ), ins AS (
@@ -139,7 +149,15 @@ export async function toggleLike(postId: string): Promise<LikeResult> {
       UPDATE "Post" SET "likeCount" = "likeCount" + (SELECT count(*) FROM ins) - (SELECT count(*) FROM del)
       WHERE "id" = ${post.id} RETURNING "likeCount"
     )
-    SELECT (SELECT count(*) FROM del)::int AS "deleted", (SELECT "likeCount" FROM upd) AS "likeCount"`;
+    SELECT (SELECT count(*) FROM del)::int AS "deleted", (SELECT count(*) FROM ins)::int AS "inserted",
+           (SELECT "likeCount" FROM upd) AS "likeCount"`;
+  // Notify the author only when a like row was really added (not for a
+  // concurrent duplicate tap), and take it back on unlike.
+  if (r.inserted > 0) {
+    await notifyLike({ recipientHash: post.authorHash, type: "POST_LIKE", postId: post.id, actorNickname: me.nickname, actorHash: me.hash });
+  } else if (r.deleted > 0) {
+    await removeLikeNotification("POST_LIKE", post.id, null, me.hash);
+  }
   // A concurrent tap may have added it first (insert skipped): it is liked either way.
   return { ok: true, liked: r.deleted === 0, likeCount: r.likeCount };
 }
@@ -155,13 +173,13 @@ export async function toggleCommentLike(commentId: string): Promise<LikeResult> 
     withinLimit("like", me),
     prisma.comment.findFirst({
       where: { id: id.data, hidden: false, post: { hidden: false } },
-      select: { id: true },
+      select: { id: true, postId: true, authorHash: true },
     }),
   ]);
   if (!allowed) return { ok: false, ...deny(429) };
   if (!comment) return { ok: false, error: "Comment not found." };
 
-  const [r] = await prisma.$queryRaw<{ deleted: number; likeCount: number }[]>`
+  const [r] = await prisma.$queryRaw<{ deleted: number; inserted: number; likeCount: number }[]>`
     WITH del AS (
       DELETE FROM "CommentLike" WHERE "commentId" = ${comment.id} AND "userHash" = ${me.hash} RETURNING 1
     ), ins AS (
@@ -172,7 +190,20 @@ export async function toggleCommentLike(commentId: string): Promise<LikeResult> 
       UPDATE "Comment" SET "likeCount" = "likeCount" + (SELECT count(*) FROM ins) - (SELECT count(*) FROM del)
       WHERE "id" = ${comment.id} RETURNING "likeCount"
     )
-    SELECT (SELECT count(*) FROM del)::int AS "deleted", (SELECT "likeCount" FROM upd) AS "likeCount"`;
+    SELECT (SELECT count(*) FROM del)::int AS "deleted", (SELECT count(*) FROM ins)::int AS "inserted",
+           (SELECT "likeCount" FROM upd) AS "likeCount"`;
+  if (r.inserted > 0) {
+    await notifyLike({
+      recipientHash: comment.authorHash,
+      type: "COMMENT_LIKE",
+      postId: comment.postId,
+      commentId: comment.id,
+      actorNickname: me.nickname,
+      actorHash: me.hash,
+    });
+  } else if (r.deleted > 0) {
+    await removeLikeNotification("COMMENT_LIKE", comment.postId, comment.id, me.hash);
+  }
   return { ok: true, liked: r.deleted === 0, likeCount: r.likeCount };
 }
 
@@ -246,11 +277,11 @@ export async function addComment(
   // Independent checks, one round trip.
   const [allowed, post, target] = await Promise.all([
     withinLimit("comment", me),
-    prisma.post.findFirst({ where: { id: id.data, hidden: false }, select: { id: true } }),
+    prisma.post.findFirst({ where: { id: id.data, hidden: false }, select: { id: true, authorHash: true } }),
     parent
       ? prisma.comment.findFirst({
           where: { id: parent.data, postId: id.data },
-          select: { id: true, parentId: true },
+          select: { id: true, parentId: true, authorHash: true },
         })
       : null,
   ]);
@@ -276,6 +307,19 @@ export async function addComment(
       select: { id: true },
     }),
   ]);
+
+  // Tell the author of the comment replied to, and the post's author (one
+  // notice each; never yourself). A failed notice mustn't fail the comment.
+  try {
+    await notify([
+      ...(target
+        ? [{ recipientHash: target.authorHash, type: "REPLY" as const, postId: post.id, commentId: created.id, actorNickname: me.nickname, actorHash: me.hash }]
+        : []),
+      { recipientHash: post.authorHash, type: "COMMENT" as const, postId: post.id, commentId: created.id, actorNickname: me.nickname, actorHash: me.hash },
+    ]);
+  } catch (e) {
+    console.error("[aratalk] notification failed", e);
+  }
 
   const reply: CommentItem | undefined = topLevelId
     ? { ...created, createdAt: created.createdAt.toISOString(), likedByMe: false, mine: true, edited: false }
@@ -325,6 +369,7 @@ export async function reportContent(input: {
             data: { hidden: true },
             select: { id: true },
           });
+          await removeForPost(targetId, tx);
           return true;
         }
         return post.hidden;
@@ -346,6 +391,7 @@ export async function reportContent(input: {
           data: { commentCount: { decrement: 1 } },
           select: { id: true },
         });
+        await removeForComment(targetId, tx);
         return true;
       }
       return comment.hidden;
@@ -504,4 +550,26 @@ export async function deleteOwnComment(commentId: string): Promise<OwnResult> {
     return true;
   });
   return deleted ? { ok: true } : { ok: false, error: NOT_YOURS };
+}
+
+// ---------------------------------------------------------------- notifications
+
+export type NotificationsResult = { ok: true; unread: number } | { ok: false; error: string; status?: DeniedStatus };
+
+/** Mark one notification (group) read; answers with the new unread count for the bell. */
+export async function markNotificationRead(key: string): Promise<NotificationsResult> {
+  if (typeof key !== "string" || key.length > 140) return { ok: false, error: "Not found." };
+  const me = await writer();
+  if (isDenied(me)) return { ok: false, ...me };
+  if (!(await withinLimit("notifications", me))) return { ok: false, ...deny(429) };
+  await markRead(me.hash, key);
+  return { ok: true, unread: await unreadCount(me.hash) };
+}
+
+export async function markAllNotificationsRead(): Promise<NotificationsResult> {
+  const me = await writer();
+  if (isDenied(me)) return { ok: false, ...me };
+  if (!(await withinLimit("notifications", me))) return { ok: false, ...deny(429) };
+  await markAllRead(me.hash);
+  return { ok: true, unread: 0 };
 }

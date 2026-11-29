@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { HEARTBEAT_EVERY_MS } from "@/lib/stats-time";
 import { setLiveStats } from "@/lib/stats-store";
+import { setUnreadCount } from "@/lib/notification-store";
 import type { VisitorStats } from "@/lib/visitor-stats";
 
 // Tells the server this browser has the site open: once on load, then about
@@ -18,7 +19,12 @@ async function beat() {
   lastSent = Date.now();
   try {
     const res = await fetch("/api/presence", { method: "POST", cache: "no-store", keepalive: true });
-    if (res.ok || res.status === 429) setLiveStats((await res.json()) as VisitorStats);
+    if (res.ok || res.status === 429) {
+      const data = (await res.json()) as VisitorStats & { unread?: number };
+      setLiveStats(data);
+      // The bell's unread count rides on the heartbeat: no polling of its own.
+      if (typeof data.unread === "number") setUnreadCount(data.unread);
+    }
   } catch {
     // Offline: try again on the next beat.
   }

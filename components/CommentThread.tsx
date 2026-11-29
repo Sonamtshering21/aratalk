@@ -202,7 +202,8 @@ function CommentRow({
   }
 
   return (
-    <article className="min-w-0">
+    // id: notifications link straight to a comment (/post/…#comment-…).
+    <article id={`comment-${comment.id}`} className="min-w-0 scroll-mt-24">
       <div className="flex min-w-0 items-center gap-2.5 text-sm">
         <Avatar nickname={comment.nickname} />
         {/* min-w: the nickname never shrinks away next to the time and the ⋯ button. */}

@@ -315,10 +315,10 @@ function EditCommentForm({
         required
         maxLength={COMMENT_MAX}
         rows={3}
-        className="w-full resize-y rounded-2xl border border-espresso/15 bg-cream/50 px-4 py-3 text-base leading-relaxed text-ink transition focus:border-gold focus:bg-white focus:outline-none"
+        className="w-full resize-y rounded-2xl border border-espresso/15 bg-cream/50 px-4 py-3 text-base leading-relaxed text-ink transition focus:border-gold focus:bg-card focus:outline-none"
       />
       {error && (
-        <p role="alert" className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
+        <p role="alert" className="mt-2 rounded-xl bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
@@ -337,7 +337,7 @@ function EditCommentForm({
           <button
             type="submit"
             disabled={pending || text.trim().length === 0}
-            className="min-h-11 rounded-full bg-gold px-5 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+            className="min-h-11 rounded-full bg-accent px-5 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
           >
             {pending ? "Saving…" : "Save"}
           </button>

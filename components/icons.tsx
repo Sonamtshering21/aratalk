@@ -203,3 +203,11 @@ export function BellIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function BookmarkIcon({ filled, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Svg fill={filled ? "currentColor" : "none"} {...props}>
+      <path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1Z" />
+    </Svg>
+  );
+}

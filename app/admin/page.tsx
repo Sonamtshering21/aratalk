@@ -45,10 +45,10 @@ async function Dashboard() {
           <a
             key={s.id}
             href={`#${s.id}`}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-full text-sm font-bold text-espresso transition hover:bg-white/60"
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-full text-sm font-bold text-espresso transition hover:bg-card/60"
           >
             {s.title}
-            <span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${s.id === "reported" && s.items.length > 0 ? "bg-red-800 text-white" : "bg-white/70 text-ink-soft"}`}>
+            <span className={`rounded-full px-2 py-0.5 text-xs tabular-nums ${s.id === "reported" && s.items.length > 0 ? "bg-danger-strong text-on-danger" : "bg-card/70 text-ink-soft"}`}>
               {s.items.length}
             </span>
           </a>
@@ -85,7 +85,7 @@ async function Dashboard() {
 function Badge({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "warn" | "hidden" }) {
   const tones = {
     plain: "bg-cream-deep text-espresso",
-    warn: "bg-red-50 text-red-800",
+    warn: "bg-danger-soft text-danger",
     hidden: "bg-espresso text-cream",
   };
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tones[tone]}`}>{children}</span>;

@@ -16,7 +16,8 @@ import { prisma } from "@/lib/prisma";
 //    and only when ADMIN_PASSWORD is configured. No database access.
 
 export const config = {
-  matcher: ["/((?!_next/|api/|icon|apple-icon|favicon|robots\\.txt|sitemap\\.xml).*)"],
+  // PWA files (sw.js, the manifest, install icons) are static: no cookie or checks needed.
+  matcher: ["/((?!_next/|api/|icon|icons/|apple-icon|favicon|robots\\.txt|sitemap\\.xml|sw\\.js|manifest\\.webmanifest).*)"],
 };
 
 const POST_PATH = /^\/post\/([^/]+)\/?$/;

@@ -74,10 +74,10 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
             onChange={(e) => setReason(e.target.value)}
             maxLength={200}
             placeholder="Reason (optional)"
-            className="mt-2 min-h-11 w-full rounded-xl border border-espresso/15 bg-white px-3 text-sm focus:border-gold focus:outline-none"
+            className="mt-2 min-h-11 w-full rounded-xl border border-espresso/15 bg-card px-3 text-sm focus:border-gold focus:outline-none"
           />
           {error && (
-            <p role="alert" className="mt-2 text-xs font-semibold text-red-800">
+            <p role="alert" className="mt-2 text-xs font-semibold text-danger">
               {error}
             </p>
           )}

@@ -48,7 +48,7 @@ export function FeedTabs({ active: current, range: currentRange }: { active: Fee
               className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full text-sm font-bold transition active:scale-[0.97] ${
                 isActive
                   ? "bg-espresso text-cream shadow-sm"
-                  : "text-ink-soft hover:bg-white/60 hover:text-espresso"
+                  : "text-ink-soft hover:bg-card/60 hover:text-espresso"
               }`}
             >
               <Icon size={17} />

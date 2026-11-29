@@ -14,7 +14,7 @@ type Props = {
 const base =
   "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-bold transition active:scale-95 disabled:opacity-50";
 const quiet = `${base} border border-espresso/15 bg-card text-espresso hover:border-gold hover:text-gold-deep`;
-const danger = `${base} border border-red-800/30 bg-card text-red-800 hover:bg-red-50`;
+const danger = `${base} border border-danger/30 bg-card text-danger hover:bg-danger-soft`;
 
 export function ItemActions({ kind, id, hidden, reportCount }: Props) {
   const router = useRouter();
@@ -41,8 +41,8 @@ export function ItemActions({ kind, id, hidden, reportCount }: Props) {
   return (
     <div className="mt-3 border-t border-espresso/10 pt-3">
       {confirming ? (
-        <div className="rounded-2xl bg-red-50 p-3" role="group" aria-label={`Confirm deleting this ${label}`}>
-          <p className="text-sm font-bold text-red-800">
+        <div className="rounded-2xl bg-danger-soft p-3" role="group" aria-label={`Confirm deleting this ${label}`}>
+          <p className="text-sm font-bold text-danger">
             Delete this {label} permanently?{" "}
             {kind === "POST" ? "Its comments go with it." : "Replies to it go with it."} This can&apos;t be undone.
           </p>
@@ -51,7 +51,7 @@ export function ItemActions({ kind, id, hidden, reportCount }: Props) {
               type="button"
               disabled={pending}
               onClick={() => run("delete")}
-              className={`${base} bg-red-800 text-white hover:bg-red-900`}
+              className={`${base} bg-danger-strong text-on-danger hover:opacity-90`}
             >
               {pending ? "Deleting…" : "Yes, delete forever"}
             </button>
@@ -82,7 +82,7 @@ export function ItemActions({ kind, id, hidden, reportCount }: Props) {
         </div>
       )}
       {result && (
-        <p role="status" className={`mt-2 text-sm font-semibold ${result.ok ? "text-green-800" : "text-red-800"}`}>
+        <p role="status" className={`mt-2 text-sm font-semibold ${result.ok ? "text-success" : "text-danger"}`}>
           {result.text}
         </p>
       )}

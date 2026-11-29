@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getPostPage } from "@/lib/queries";
 import { timeAgo } from "@/lib/time";
 import { Avatar } from "@/components/Avatar";
+import { BookmarkButton } from "@/components/BookmarkButton";
 import { CommentForm } from "@/components/CommentForm";
 import { CommentsSection } from "@/components/CommentsSection";
 import { LikeButton } from "@/components/LikeButton";
@@ -111,6 +112,7 @@ async function PostDetail({ id }: { id: string }) {
           size="md"
         />
         <ViewCounter postId={post.id} initialCount={post.viewCount} />
+        <BookmarkButton postId={post.id} size="md" />
       </div>
       <div className="ml-auto">
         <ReportButton targetType="POST" targetId={post.id} hiddenRedirect="/" />

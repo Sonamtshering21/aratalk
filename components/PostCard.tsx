@@ -4,6 +4,7 @@ import { formatCount } from "@/lib/format";
 import { CardViewTracker } from "./CardViewTracker";
 import { timeAgo } from "@/lib/time";
 import { Avatar } from "./Avatar";
+import { BookmarkButton } from "./BookmarkButton";
 import { Highlight } from "./Highlight";
 import { LikeButton } from "./LikeButton";
 import { ShareButton } from "./ShareButton";
@@ -28,11 +29,15 @@ export function PostCard({
       <CardViewTracker postId={post.id} />
       <div className="mb-3 flex min-w-0 items-center gap-2.5 text-sm">
         <Avatar nickname={post.nickname} />
-        <span className="min-w-0 truncate font-bold text-espresso">{post.nickname}</span>
+        {/* min-w: the nickname never shrinks away next to the time and the bookmark. */}
+        <span className="min-w-[4.5rem] truncate font-bold text-espresso">{post.nickname}</span>
         <span className="text-ink-soft" aria-hidden="true">·</span>
         <time dateTime={post.createdAt} className="shrink-0 text-ink-soft">
           {timeAgo(createdAt, now)}
         </time>
+        <span className="-my-2 -mr-2 ml-auto shrink-0">
+          <BookmarkButton postId={post.id} />
+        </span>
       </div>
 
       <h2 className="text-lg leading-snug font-extrabold wrap-anywhere text-ink">

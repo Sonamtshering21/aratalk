@@ -131,7 +131,7 @@ export function FeedList({
 
       <div className="mt-6 flex flex-col items-center gap-2 text-center">
         {status === "error" && (
-          <p role="alert" className="text-sm font-semibold text-red-800">
+          <p role="alert" className="text-sm font-semibold text-danger">
             Couldn&apos;t load more posts. Check your connection and try again.
           </p>
         )}

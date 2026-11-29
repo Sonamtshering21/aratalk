@@ -64,7 +64,7 @@ async function Results({ raw }: { raw: string | undefined }) {
     return (
       <>
         {box}
-        <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+        <p role="alert" className="mt-4 rounded-2xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
           You&apos;re searching a bit fast. Have a sip of Ara and try again in a minute.
         </p>
       </>

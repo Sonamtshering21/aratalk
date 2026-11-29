@@ -76,7 +76,7 @@ export function CommentsSection({
       </ol>
       <div className="mt-5 flex flex-col items-center gap-2 text-center">
         {status === "error" && (
-          <p role="alert" className="text-sm font-semibold text-red-800">
+          <p role="alert" className="text-sm font-semibold text-danger">
             Couldn&apos;t load more comments. Check your connection and try again.
           </p>
         )}

@@ -280,3 +280,14 @@ export async function countPostsSince(sinceMs: number): Promise<number> {
     },
   });
 }
+
+/**
+ * Visible posts with these ids, in the given order (for /saved). Ids that are
+ * missing from the result were deleted or hidden.
+ */
+export async function getPostsByIds(ids: string[]): Promise<{ posts: FeedPost[]; readAt: number }> {
+  await connection(); // request-time only: never prerender the clock
+  const readAt = Date.now();
+  const rows = await cardsByIds(ids, await readIdentityHash());
+  return { posts: rows.map(toFeedPost), readAt };
+}

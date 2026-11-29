@@ -220,7 +220,7 @@ function ShareSheet({
       onClick={(e) => {
         if (e.target === e.currentTarget) close(); // tap on the backdrop
       }}
-      className="fixed inset-x-0 bottom-0 m-0 mt-auto w-full max-w-none rounded-t-3xl bg-card p-0 text-ink shadow-card-hover backdrop:bg-espresso/45 sm:inset-x-auto sm:bottom-auto sm:m-auto sm:max-w-sm sm:rounded-3xl"
+      className="fixed inset-x-0 bottom-0 m-0 mt-auto w-full max-w-none rounded-t-3xl bg-card p-0 text-ink shadow-card-hover backdrop:bg-scrim sm:inset-x-auto sm:bottom-auto sm:m-auto sm:max-w-sm sm:rounded-3xl"
     >
       <div className="px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mb-2 flex items-center justify-between gap-3">

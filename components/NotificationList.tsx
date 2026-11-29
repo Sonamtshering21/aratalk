@@ -97,7 +97,7 @@ export function NotificationList({
         </div>
       )}
       {error && (
-        <p role="alert" className="mb-3 text-sm font-semibold text-red-800">
+        <p role="alert" className="mb-3 text-sm font-semibold text-danger">
           {error}
         </p>
       )}

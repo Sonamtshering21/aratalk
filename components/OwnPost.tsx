@@ -99,7 +99,7 @@ function EditPostForm({
   useEffect(() => titleRef.current?.focus(), []);
 
   const field =
-    "w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-gold focus:bg-white focus:outline-none";
+    "w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink placeholder:text-ink-soft transition focus:border-gold focus:bg-card focus:outline-none";
 
   return (
     <form
@@ -152,7 +152,7 @@ function EditPostForm({
         />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
+        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
           {state.error}
         </p>
       )}
@@ -167,7 +167,7 @@ function EditPostForm({
         <button
           type="submit"
           disabled={pending || title.trim().length < 3 || body.trim().length === 0}
-          className="min-h-11 rounded-full bg-gold px-5 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="min-h-11 rounded-full bg-accent px-5 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {pending ? "Saving…" : "Save changes"}
         </button>

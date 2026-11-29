@@ -22,7 +22,7 @@ export function Header() {
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block text-lg font-extrabold tracking-tight text-espresso">
-              Ara<span className="text-gold">Talk</span>
+              Ara<span className="text-gold-deep">Talk</span>
             </span>
             <span className="block truncate text-xs font-semibold text-ink-soft">
               No names. No shame. Just talk!
@@ -39,7 +39,7 @@ export function Header() {
           <Link
             href="/new"
             aria-label="Create Post"
-            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gold px-3 text-sm font-bold text-white shadow-sm transition hover:bg-gold-deep active:scale-95 min-[360px]:px-4"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 min-[360px]:px-4"
           >
             <PlusIcon size={18} />
             {/* Icon only on the narrowest phones, to leave room for the bell. */}

@@ -1,22 +1,98 @@
 @import "tailwindcss";
 
+/*
+ * Colour tokens. Light values are the defaults; dark values are set under
+ * [data-theme="dark"] (chosen before first paint by the script in
+ * app/layout.tsx) and, without JavaScript, by prefers-color-scheme. Every text
+ * pair used in the UI meets WCAG AA (4.5:1) in both themes.
+ *
+ * Names keep their role in both themes: `cream` is the page, `card` a raised
+ * surface, `ink` body text, `espresso` headings and dark buttons (light in dark
+ * mode, with `cream` text on them), `accent` gold buttons with `on-accent` text.
+ */
 @theme {
   --color-espresso: #34251b;
   --color-espresso-soft: #4a3628;
   --color-cream: #f5efe4;
   --color-cream-deep: #ebe2d3;
   --color-gold: #b98245;
-  --color-gold-deep: #9c6b35;
+  --color-gold-deep: #8a5a28; /* links and gold text: 5.1:1 on cream */
   --color-gold-soft: #f1e2cf;
   --color-card: #ffffff;
   --color-ink: #29231f;
   --color-ink-soft: #6b5e54;
+  --color-accent: #b98245; /* gold buttons */
+  --color-accent-hover: #c8955c;
+  --color-on-accent: #1f1712; /* 4.7:1 on accent */
+  --color-danger: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --color-danger-strong: #991b1b; /* destructive buttons */
+  --color-on-danger: #ffffff;
+  --color-success: #166534;
+  --color-scrim: rgb(52 37 27 / 0.45);
 
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;
   --shadow-card: 0 1px 2px rgb(52 37 27 / 0.06), 0 4px 16px rgb(52 37 27 / 0.05);
   --shadow-card-hover: 0 2px 4px rgb(52 37 27 / 0.08), 0 10px 28px rgb(52 37 27 / 0.09);
+}
+
+/* Dark: espresso-dark page, slightly lighter cards, cream text, gold accents. */
+@layer base {
+  :root[data-theme="dark"] {
+    --color-espresso: #f5efe4;
+    --color-espresso-soft: #e4d8c6;
+    --color-cream: #18110d;
+    --color-cream-deep: #2c211a;
+    --color-gold: #c9935a;
+    --color-gold-deep: #e2b57d;
+    --color-gold-soft: #3d2c1b;
+    --color-card: #241a14;
+    --color-ink: #f2e9dc;
+    --color-ink-soft: #c3b4a2;
+    --color-accent: #d09a5e;
+    --color-accent-hover: #ddb07a;
+    --color-on-accent: #18110d;
+    --color-danger: #fca5a5;
+    --color-danger-soft: #3a1717;
+    --color-danger-strong: #f19393;
+    --color-on-danger: #18110d;
+    --color-success: #86efac;
+    --color-scrim: rgb(0 0 0 / 0.6);
+    /* Shadows barely show on dark: outline cards with a faint edge instead. */
+    --shadow-card: 0 0 0 1px rgb(245 239 228 / 0.07), 0 2px 8px rgb(0 0 0 / 0.3);
+    --shadow-card-hover: 0 0 0 1px rgb(245 239 228 / 0.12), 0 6px 20px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+
+  /* No JavaScript: follow the system setting. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --color-espresso: #f5efe4;
+      --color-espresso-soft: #e4d8c6;
+      --color-cream: #18110d;
+      --color-cream-deep: #2c211a;
+      --color-gold: #c9935a;
+      --color-gold-deep: #e2b57d;
+      --color-gold-soft: #3d2c1b;
+      --color-card: #241a14;
+      --color-ink: #f2e9dc;
+      --color-ink-soft: #c3b4a2;
+      --color-accent: #d09a5e;
+      --color-accent-hover: #ddb07a;
+      --color-on-accent: #18110d;
+      --color-danger: #fca5a5;
+      --color-danger-soft: #3a1717;
+      --color-danger-strong: #f19393;
+      --color-on-danger: #18110d;
+      --color-success: #86efac;
+      --color-scrim: rgb(0 0 0 / 0.6);
+      --shadow-card: 0 0 0 1px rgb(245 239 228 / 0.07), 0 2px 8px rgb(0 0 0 / 0.3);
+      --shadow-card-hover: 0 0 0 1px rgb(245 239 228 / 0.12), 0 6px 20px rgb(0 0 0 / 0.4);
+      color-scheme: dark;
+    }
+  }
 }
 
 html {
@@ -34,8 +110,9 @@ body {
   color: var(--color-espresso);
 }
 
+/* gold-deep: at least 3:1 against the page in both themes (non-text contrast). */
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold-deep);
   outline-offset: 2px;
 }
 
@@ -47,6 +124,15 @@ body {
 
 .animate-pop {
   animation: pop 320ms ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(1rem); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 200ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

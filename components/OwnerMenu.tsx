@@ -135,7 +135,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
                   Edit
                 </button>
               )}
-              <button type="button" className={`${item} text-red-800`} onClick={() => setConfirming(true)}>
+              <button type="button" className={`${item} text-danger`} onClick={() => setConfirming(true)}>
                 Delete
               </button>
               {canEdit && !editable && onEdit && (
@@ -149,7 +149,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
                 {deleteNote ? `${deleteNote} ` : ""}This can&apos;t be undone.
               </p>
               {error && (
-                <p role="alert" className="mt-2 text-xs font-semibold text-red-800">
+                <p role="alert" className="mt-2 text-xs font-semibold text-danger">
                   {error}
                 </p>
               )}
@@ -158,7 +158,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
                   type="button"
                   disabled={pending}
                   onClick={remove}
-                  className="min-h-11 flex-1 rounded-full bg-red-800 px-3 text-sm font-bold text-white transition hover:bg-red-900 active:scale-95 disabled:opacity-60"
+                  className="min-h-11 flex-1 rounded-full bg-danger-strong px-3 text-sm font-bold text-on-danger transition hover:opacity-90 active:scale-95 disabled:opacity-60"
                 >
                   {pending ? "Deleting…" : "Delete"}
                 </button>

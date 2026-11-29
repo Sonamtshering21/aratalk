@@ -19,11 +19,11 @@ export function LoginForm() {
           autoComplete="current-password"
           autoCapitalize="off"
           spellCheck={false}
-          className="min-h-12 w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink transition focus:border-gold focus:bg-white focus:outline-none"
+          className="min-h-12 w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink transition focus:border-gold focus:bg-card focus:outline-none"
         />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
+        <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">
           {state.error}
         </p>
       )}

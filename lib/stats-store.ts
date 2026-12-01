@@ -5,7 +5,14 @@ let latest: VisitorStats | null = null;
 const listeners = new Set<() => void>();
 
 export function setLiveStats(next: VisitorStats) {
-  if (latest && latest.readingNow === next.readingNow && latest.visitorsThisMonth === next.visitorsThisMonth) return;
+  if (
+    latest &&
+    latest.readingNow === next.readingNow &&
+    latest.visitorsThisMonth === next.visitorsThisMonth &&
+    latest.visitorsAllTime === next.visitorsAllTime
+  ) {
+    return;
+  }
   latest = next;
   for (const fn of listeners) fn();
 }

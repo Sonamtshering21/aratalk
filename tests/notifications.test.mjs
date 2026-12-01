@@ -68,6 +68,7 @@ after(async () => {
   await prisma.rateLimit.deleteMany({ where: { OR: everyone.map((b) => ({ key: { contains: hashOf(b.uuid) } })) } });
   await prisma.presence.deleteMany({ where: { userHash: { in: everyone.map((b) => hashOf(b.uuid)) } } });
   await prisma.monthlyVisitor.deleteMany({ where: { userHash: { in: everyone.map((b) => hashOf(b.uuid)) } } });
+  await prisma.allTimeVisitor.deleteMany({ where: { userHash: { in: everyone.map((b) => hashOf(b.uuid)) } } });
   await prisma.$disconnect();
 });
 

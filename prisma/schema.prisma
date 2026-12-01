@@ -133,6 +133,14 @@ model MonthlyVisitor {
   @@id([month, userHash])
 }
 
+/// One row per browser ever seen (anonymous identity hash), for "all time".
+/// Added on the heartbeat (INSERT … ON CONFLICT DO NOTHING) and never pruned:
+/// pruning old MonthlyVisitor/Presence rows must not touch this table.
+model AllTimeVisitor {
+  userHash  String   @id @db.Char(64)
+  firstSeen DateTime @default(now())
+}
+
 enum NotificationType {
   /// Someone commented on (or replied under) your post.
   COMMENT

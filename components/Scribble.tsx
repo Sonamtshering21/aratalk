@@ -1,19 +1,7 @@
-import type { ReactNode } from "react";
-
 /**
- * A word with a hand-drawn orange underline beneath it (decorative SVG,
- * hidden from screen readers; the word itself is plain text).
+ * The orange hand-drawn underline, for the current nav link and feed tab
+ * (decorative SVG, hidden from screen readers; positioned by the caller).
  */
-export function Scribble({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={`relative inline-block whitespace-nowrap ${className}`}>
-      {children}
-      <ScribbleLine className="absolute -bottom-[0.18em] left-[-2%] h-[0.22em] w-[104%]" />
-    </span>
-  );
-}
-
-/** Just the stroke, for nav links and tabs (positioned by the caller). */
 export function ScribbleLine({ className = "" }: { className?: string }) {
   return (
     <svg

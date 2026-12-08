@@ -45,7 +45,7 @@ export function Header() {
           >
             <PlusIcon size={18} />
             {/* Icon only on phones, to leave room for the logo tile, search and bell. */}
-            <span className="max-[479px]:sr-only">Create Post</span>
+            <span className="max-[480px]:sr-only">Create Post</span>
           </Link>
         </div>
       </div>

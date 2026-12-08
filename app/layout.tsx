@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import Link from "next/link";
+import { CreatePostFab } from "@/components/CreatePostFab";
 import { Header } from "@/components/Header";
 import { Heartbeat } from "@/components/Heartbeat";
 import { InstallPrompt } from "@/components/InstallPrompt";
@@ -78,8 +79,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-16 has-[[data-wide]]:max-w-6xl sm:pt-10">
           {children}
         </main>
+        <CreatePostFab />
+        {/* Under 480px (max-[480px] means narrower than 480px) the extra bottom padding keeps the floating "+" off the footer text. */}
         <footer className="border-t border-line bg-paper">
-          <div className="mx-auto max-w-6xl space-y-1.5 px-4 py-8 text-xs leading-relaxed text-ink-soft [&>p]:max-w-2xl">
+          <div className="mx-auto max-w-6xl space-y-1.5 px-4 py-8 text-xs leading-relaxed text-ink-soft max-[480px]:pb-28 [&>p]:max-w-2xl">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <Link
                 href="/saved"

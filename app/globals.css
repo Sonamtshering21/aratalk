@@ -79,18 +79,22 @@
 
 /*
  * Primary buttons: solid fill on a hard, offset navy shadow (a stacked look).
- * Pressing pushes the button onto its shadow.
+ * Hover sinks the button halfway onto its shadow; pressing pushes it flat.
+ * Hover only applies on devices that can hover, so taps never leave it stuck.
+ * Keyboard focus shows the focus ring without moving.
  */
 @utility btn-stack {
   box-shadow: 4px 4px 0 0 var(--color-stack);
   transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
-  &:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 0 var(--color-stack);
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 0 var(--color-stack);
+    }
   }
   &:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 0 var(--color-stack);
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-stack);
   }
   &:disabled {
     transform: none;
@@ -100,6 +104,7 @@
     &:hover,
     &:active {
       transform: none;
+      box-shadow: 4px 4px 0 0 var(--color-stack);
     }
   }
 }

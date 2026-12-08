@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getPostPage } from "@/lib/queries";
@@ -18,7 +17,8 @@ import { postUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { formatCount } from "@/lib/format";
 import { PostPageSkeleton } from "@/components/Skeletons";
-import { ArrowLeftIcon, ChatIcon } from "@/components/icons";
+import { BackLink } from "@/components/PageHeading";
+import { ChatIcon } from "@/components/icons";
 
 /** Per-post link previews. Hidden or missing posts get no preview content. */
 export async function generateMetadata({ params }: PageProps<"/post/[id]">): Promise<Metadata> {
@@ -44,12 +44,7 @@ export async function generateMetadata({ params }: PageProps<"/post/[id]">): Pro
 export default function PostPage({ params }: PageProps<"/post/[id]">) {
   return (
     <>
-      <Link
-        href="/"
-        className="-ml-3 mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
-      >
-        <ArrowLeftIcon size={18} /> Back to the feed
-      </Link>
+      <BackLink />
       <Suspense fallback={<PostPageSkeleton />}>
         {params.then(({ id }) => (
           <PostDetail id={id} />
@@ -68,7 +63,7 @@ async function PostDetail({ id }: { id: string }) {
     <div className="mb-4 flex items-center gap-3 text-sm">
       <Avatar nickname={post.nickname} size="md" />
       <div className="min-w-0">
-        <p className="truncate font-bold text-espresso">{post.nickname}</p>
+        <p className="truncate font-semibold text-navy">{post.nickname}</p>
         <p className="text-ink-soft">
           <time dateTime={post.createdAt.toISOString()}>{timeAgo(post.createdAt, now)}</time>
           {post.edited && <span> · edited</span>}
@@ -78,16 +73,16 @@ async function PostDetail({ id }: { id: string }) {
   );
   const content = (
     <>
-      <h1 className="text-2xl leading-tight font-extrabold tracking-tight break-words text-ink sm:text-3xl">
+      <h1 className="font-serif text-[2rem] leading-[1.15] font-medium tracking-tight break-words text-navy sm:text-[2.6rem]">
         {post.title}
       </h1>
-      <p className="mt-4 text-[1.05rem] leading-relaxed break-words whitespace-pre-wrap text-ink">
+      <p className="mt-5 text-[1.05rem] leading-relaxed break-words whitespace-pre-wrap text-ink sm:text-lg sm:leading-relaxed">
         {post.body}
       </p>
     </>
   );
   const footer = (
-    <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-espresso/10 pt-3">
+    <div className="mt-7 flex flex-wrap items-center gap-1 border-t border-line pt-3">
       <div className="-ml-3 flex flex-wrap items-center gap-1">
         <LikeButton
           id={post.id}
@@ -97,7 +92,7 @@ async function PostDetail({ id }: { id: string }) {
         />
         <a
           href="#comments"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-semibold text-ink-soft transition hover:bg-paper hover:text-navy"
         >
           <ChatIcon size={22} />
           <span className="tabular-nums">{formatCount(post.commentCount)}</span>
@@ -112,9 +107,10 @@ async function PostDetail({ id }: { id: string }) {
           size="md"
         />
         <ViewCounter postId={post.id} initialCount={post.viewCount} />
-        <BookmarkButton postId={post.id} size="md" />
       </div>
-      <div className="ml-auto">
+      {/* Save and Report together on the right (on their own line on small phones). */}
+      <div className="-mr-2 ml-auto flex flex-wrap items-center justify-end has-[form]:mr-0 has-[form]:basis-full">
+        <BookmarkButton postId={post.id} size="md" />
         <ReportButton targetType="POST" targetId={post.id} hiddenRedirect="/" />
       </div>
     </div>
@@ -122,7 +118,7 @@ async function PostDetail({ id }: { id: string }) {
 
   return (
     <>
-      <article className="rounded-card bg-card p-5 shadow-card sm:p-7">
+      <article className="rounded-card border border-line bg-card p-5 shadow-card sm:p-8">
         {post.mine ? (
           // Your own post: adds the "⋯" menu (edit for 10 minutes, delete).
           <OwnPost
@@ -144,8 +140,9 @@ async function PostDetail({ id }: { id: string }) {
         )}
       </article>
 
-      <section id="comments" className="mt-8 scroll-mt-24">
-        <h2 className="mb-3 text-lg font-extrabold text-espresso">
+      <section id="comments" className="mt-12 scroll-mt-24">
+        <p className="font-serif text-primary italic">What people are saying</p>
+        <h2 className="mt-1 mb-4 font-serif text-3xl font-medium tracking-tight text-navy">
           Comments <span className="text-ink-soft">({post.commentCount})</span>
         </h2>
         <CommentForm postId={post.id} />

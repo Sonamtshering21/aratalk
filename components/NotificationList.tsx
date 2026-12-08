@@ -90,7 +90,7 @@ export function NotificationList({
             type="button"
             onClick={markAll}
             disabled={pending}
-            className="min-h-11 rounded-full border border-espresso/15 bg-card px-4 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-navy underline decoration-navy/30 underline-offset-[6px] transition hover:decoration-highlight disabled:opacity-60"
           >
             Mark all as read
           </button>
@@ -101,7 +101,7 @@ export function NotificationList({
           {error}
         </p>
       )}
-      <ul className="space-y-2.5">
+      <ul className="space-y-4">
         {items.map((n) => {
           const unread = isUnread(n);
           const { who, what } = headline(n);
@@ -111,18 +111,18 @@ export function NotificationList({
                 href={n.href}
                 prefetch={false}
                 onClick={(e) => open(e, n)}
-                className={`flex gap-3 rounded-card p-4 shadow-card transition hover:shadow-card-hover ${
-                  unread ? "bg-gold-soft/70" : "bg-card"
+                className={`flex gap-3 rounded-card border p-4 shadow-card transition hover:shadow-card-hover ${
+                  unread ? "border-primary/30 bg-primary-soft" : "border-line bg-card"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-1.5 size-2.5 shrink-0 rounded-full ${unread ? "bg-red-700" : "bg-transparent"}`}
+                  className={`mt-1.5 size-2.5 shrink-0 rounded-full ${unread ? "bg-highlight" : "bg-transparent"}`}
                 />
                 <span className="min-w-0 flex-1">
                   <span className={`block leading-snug wrap-anywhere ${unread ? "text-ink" : "text-ink-soft"}`}>
-                    <span className="font-bold text-espresso">{who}</span> {what}{" "}
-                    <span className="font-bold text-espresso">“{n.postTitle}”</span>
+                    <span className="font-semibold text-navy">{who}</span> {what}{" "}
+                    <span className="font-semibold text-navy">“{n.postTitle}”</span>
                     {unread && <span className="sr-only"> (unread)</span>}
                   </span>
                   {n.snippet && (

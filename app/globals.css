@@ -6,64 +6,98 @@
  * the script in app/layout.tsx when someone picked Dark (or System on a dark
  * device). Every text pair used in the UI meets WCAG AA (4.5:1) in both themes.
  *
- * Names keep their role in both themes: `cream` is the page, `card` a raised
- * surface, `ink` body text, `espresso` headings and dark buttons (light in dark
- * mode, with `cream` text on them), `accent` gold buttons with `on-accent` text.
+ * Roles: `paper` is the page, `card` a raised surface, `navy` headings and
+ * strong text, `ink` body text, `ink-soft` secondary text, `primary` buttons
+ * and links (`on-primary` text on them), `highlight` the orange hand-drawn
+ * underline and badges (decorative or with `on-highlight` text, never as text
+ * on the page), `stack` the hard offset shadow under primary buttons.
  */
 @theme {
-  --color-espresso: #34251b;
-  --color-espresso-soft: #4a3628;
-  --color-cream: #f5efe4;
-  --color-cream-deep: #ebe2d3;
-  --color-gold: #b98245;
-  --color-gold-deep: #8a5a28; /* links and gold text: 5.1:1 on cream */
-  --color-gold-soft: #f1e2cf;
+  --color-paper: #f8f7f3;
+  --color-paper-deep: #efede6;
   --color-card: #ffffff;
-  --color-ink: #29231f;
-  --color-ink-soft: #6b5e54;
-  --color-accent: #b98245; /* gold buttons */
-  --color-accent-hover: #c8955c;
-  --color-on-accent: #1f1712; /* 4.7:1 on accent */
-  --color-danger: #991b1b;
-  --color-danger-soft: #fef2f2;
-  --color-danger-strong: #991b1b; /* destructive buttons */
+  --color-sheet: #f3f1ec; /* the "paper" stacked behind cards */
+  --color-line: #e4e1d9;
+  --color-navy: #1b2a41;
+  --color-navy-soft: #2a3d5c;
+  --color-ink: #1f2b3d;
+  --color-ink-soft: #5b6470; /* 5.6:1 on paper */
+  --color-primary: #1565c0; /* 5.4:1 on paper, white text 5.8:1 */
+  --color-primary-hover: #0f4f99;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e6eef9;
+  --color-highlight: #f2a33a;
+  --color-on-highlight: #1b2a41;
+  --color-stack: #1b2a41;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-strong: #b42318; /* destructive buttons */
   --color-on-danger: #ffffff;
   --color-success: #166534;
-  --color-scrim: rgb(52 37 27 / 0.45);
+  --color-scrim: rgb(27 42 65 / 0.5);
 
-  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(52 37 27 / 0.06), 0 4px 16px rgb(52 37 27 / 0.05);
-  --shadow-card-hover: 0 2px 4px rgb(52 37 27 / 0.08), 0 10px 28px rgb(52 37 27 / 0.09);
+  --radius-card: 0.875rem;
+  /* A second sheet of paper peeking out behind the card (no blur, no gradient). */
+  --shadow-card: 0 1px 2px rgb(27 42 65 / 0.05), 6px 6px 0 -1px var(--color-sheet), 6px 6px 0 0 var(--color-line);
+  --shadow-card-hover: 0 2px 4px rgb(27 42 65 / 0.07), 8px 8px 0 -1px var(--color-sheet), 8px 8px 0 0 var(--color-line);
 }
 
-/* Dark: espresso-dark page, slightly lighter cards, cream text, gold accents. */
+/* Dark: deep navy page, slightly lighter cards, near-white text, lighter blue. */
 @layer base {
   :root[data-theme="dark"] {
-    --color-espresso: #f5efe4;
-    --color-espresso-soft: #e4d8c6;
-    --color-cream: #18110d;
-    --color-cream-deep: #2c211a;
-    --color-gold: #c9935a;
-    --color-gold-deep: #e2b57d;
-    --color-gold-soft: #3d2c1b;
-    --color-card: #241a14;
-    --color-ink: #f2e9dc;
-    --color-ink-soft: #c3b4a2;
-    --color-accent: #d09a5e;
-    --color-accent-hover: #ddb07a;
-    --color-on-accent: #18110d;
-    --color-danger: #fca5a5;
-    --color-danger-soft: #3a1717;
-    --color-danger-strong: #f19393;
-    --color-on-danger: #18110d;
+    --color-paper: #0f1826;
+    --color-paper-deep: #16233a;
+    --color-card: #17243a;
+    --color-sheet: #121d2f;
+    --color-line: #26354f;
+    --color-navy: #f1f4f9;
+    --color-navy-soft: #d9e1ec;
+    --color-ink: #e6ebf2;
+    --color-ink-soft: #a9b3c1;
+    --color-primary: #6aa9f0;
+    --color-primary-hover: #8bbcf3;
+    --color-on-primary: #0f1826;
+    --color-primary-soft: #1c3557;
+    --color-highlight: #f2a33a;
+    --color-on-highlight: #0f1826;
+    --color-stack: #3a5f92;
+    --color-danger: #fda29b;
+    --color-danger-soft: #3a1a1a;
+    --color-danger-strong: #f97066;
+    --color-on-danger: #0f1826;
     --color-success: #86efac;
     --color-scrim: rgb(0 0 0 / 0.6);
-    /* Shadows barely show on dark: outline cards with a faint edge instead. */
-    --shadow-card: 0 0 0 1px rgb(245 239 228 / 0.07), 0 2px 8px rgb(0 0 0 / 0.3);
-    --shadow-card-hover: 0 0 0 1px rgb(245 239 228 / 0.12), 0 6px 20px rgb(0 0 0 / 0.4);
     color-scheme: dark;
+  }
+}
+
+/*
+ * Primary buttons: solid fill on a hard, offset navy shadow (a stacked look).
+ * Pressing pushes the button onto its shadow.
+ */
+@utility btn-stack {
+  box-shadow: 4px 4px 0 0 var(--color-stack);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 var(--color-stack);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--color-stack);
+  }
+  &:disabled {
+    transform: none;
+    box-shadow: 4px 4px 0 0 var(--color-stack);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
   }
 }
 
@@ -72,19 +106,19 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-paper);
   color: var(--color-ink);
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-gold-soft);
-  color: var(--color-espresso);
+  background: var(--color-primary-soft);
+  color: var(--color-navy);
 }
 
-/* gold-deep: at least 3:1 against the page in both themes (non-text contrast). */
+/* primary: at least 3:1 against page and cards in both themes (non-text contrast). */
 :focus-visible {
-  outline: 2px solid var(--color-gold-deep);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

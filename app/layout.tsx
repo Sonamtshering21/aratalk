@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Heartbeat } from "@/components/Heartbeat";
@@ -11,9 +11,15 @@ import { SITE_URL } from "@/lib/site";
 import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+// Clean sans for body and meta text; an elegant serif for headings and titles.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+});
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const SITE_TITLE = "AraTalk – No names. No shame. Just talk!";
@@ -58,30 +64,33 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: the theme script sets data-theme before React loads.
-    <html lang="en" className={`${nunito.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Sets the theme before first paint (no flash). Static string, no user data. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <Header />
         <Heartbeat />
         <ServiceWorker />
         <InstallPrompt />
-        <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-16">{children}</main>
-        <footer className="border-t border-espresso/10 bg-cream-deep/60">
-          <div className="mx-auto max-w-2xl space-y-1.5 px-4 py-6 text-xs leading-relaxed text-ink-soft">
+                {/* Reading width by default; pages marked data-wide (home) use the full layout width. */}
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-16 has-[[data-wide]]:max-w-6xl sm:pt-10">
+          {children}
+        </main>
+        <footer className="border-t border-line bg-paper">
+          <div className="mx-auto max-w-6xl space-y-1.5 px-4 py-8 text-xs leading-relaxed text-ink-soft [&>p]:max-w-2xl">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <Link
                 href="/saved"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 -ml-3 text-sm font-bold text-espresso transition hover:bg-cream-deep"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 -ml-3 text-sm font-semibold text-navy underline decoration-navy/25 underline-offset-4 transition hover:decoration-highlight"
               >
                 <BookmarkIcon size={18} /> Saved posts
               </Link>
               <ThemeToggle />
             </div>
             <p>
-              <strong className="text-espresso">A small, honest note:</strong> AraTalk never
+              <strong className="text-navy">A small, honest note:</strong> AraTalk never
               asks for your name, email or phone. Your browser gets a random cookie, and we
               store only a scrambled version of it so you can like and post under one
               nickname. That isn&apos;t perfect anonymity: your network, device or the way you

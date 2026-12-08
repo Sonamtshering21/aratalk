@@ -33,7 +33,7 @@ export function Avatar({ nickname, size = "sm" }: { nickname: string; size?: "sm
   return (
     <span
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center rounded-full bg-gold-soft ${
+      className={`grid shrink-0 place-items-center rounded-full bg-primary-soft ${
         size === "md" ? "size-10 text-xl" : "size-8 text-base"
       }`}
     >

@@ -25,7 +25,7 @@ export function ThemeToggle() {
   useEffect(() => applyTheme(readThemeChoice()), []);
 
   return (
-    <div role="radiogroup" aria-label="Theme" className="inline-flex rounded-full bg-cream-deep p-1">
+    <div role="radiogroup" aria-label="Theme" className="inline-flex rounded-lg border border-line bg-paper-deep p-1">
       {OPTIONS.map((o) => {
         const active = choice === o.value;
         return (
@@ -35,8 +35,8 @@ export function ThemeToggle() {
             role="radio"
             aria-checked={active}
             onClick={() => saveThemeChoice(o.value)}
-            className={`min-h-11 rounded-full px-3.5 text-sm font-bold transition ${
-              active ? "bg-card text-espresso shadow-sm" : "text-ink-soft hover:text-espresso"
+            className={`min-h-11 rounded-md px-3.5 text-sm font-semibold transition ${
+              active ? "bg-card text-navy shadow-sm" : "text-ink-soft hover:text-navy"
             }`}
           >
             {o.label}

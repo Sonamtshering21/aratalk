@@ -26,7 +26,7 @@ export function ViewCount({
 
   return (
     <span
-      className={`inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft ${
+      className={`inline-flex min-h-11 items-center gap-1.5 font-medium text-ink-soft ${
         md ? "px-3" : "px-1 text-sm text-ink-soft/90"
       }`}
       title={`${count.toLocaleString("en")} views`}

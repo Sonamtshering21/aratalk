@@ -16,7 +16,7 @@ export function BookmarkButton({ postId, size = "sm" }: { postId: string; size?:
       aria-label={saved ? "Saved. Remove from saved posts" : "Save post"}
       title={saved ? "Saved on this device" : "Save on this device"}
       className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full transition active:scale-95 ${
-        saved ? "text-gold-deep hover:bg-gold-soft" : "text-ink-soft hover:bg-cream hover:text-espresso"
+        saved ? "text-primary hover:bg-primary-soft" : "text-ink-soft hover:bg-paper hover:text-navy"
       }`}
     >
       <BookmarkIcon filled={saved} size={md ? 22 : 19} />

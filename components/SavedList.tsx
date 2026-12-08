@@ -54,7 +54,7 @@ export function SavedList() {
       <EmptyState emoji="🔖" title="Nothing saved yet">
         <p>
           Tap the bookmark on any post to keep it here for later.{" "}
-          <Link href="/" className="font-bold text-gold-deep underline underline-offset-2">
+          <Link href="/" className="font-semibold text-primary underline underline-offset-4">
             Browse the feed
           </Link>
           .
@@ -74,7 +74,7 @@ export function SavedList() {
   if (!loaded) return <FeedSkeleton />;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {visible.map((post) => (
         <PostCard key={post.id} post={post} now={loaded.readAt} />
       ))}

@@ -23,7 +23,7 @@ export function HeaderSearch() {
         aria-label="Search"
         aria-expanded={open}
         aria-controls="mobile-search"
-        className="grid size-11 shrink-0 place-items-center rounded-full text-espresso transition hover:bg-cream-deep active:scale-95 md:hidden"
+        className="grid size-11 shrink-0 place-items-center rounded-full text-navy transition hover:bg-paper-deep active:scale-95 md:hidden"
       >
         <SearchIcon size={22} />
       </button>
@@ -31,7 +31,7 @@ export function HeaderSearch() {
       {open && (
         <div
           id="mobile-search"
-          className="absolute inset-0 z-10 flex items-center gap-2 bg-cream px-4 md:hidden"
+          className="absolute inset-0 z-10 flex items-center gap-2 bg-paper px-4 md:hidden"
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
           }}
@@ -41,7 +41,7 @@ export function HeaderSearch() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close search"
-            className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
+            className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-paper-deep hover:text-navy"
           >
             <CloseIcon size={20} />
           </button>

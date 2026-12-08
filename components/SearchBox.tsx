@@ -35,15 +35,15 @@ export function SearchBox({ defaultValue = "", autoFocus, variant = "page", onSu
         enterKeyHint="search"
         autoComplete="off"
         placeholder={page ? "Search talks, e.g. ema datshi" : "Search talks"}
-        className={`w-full rounded-full border border-espresso/15 bg-card text-ink placeholder:text-ink-soft transition focus:border-gold focus:outline-none ${
-          page ? "min-h-12 pr-14 pl-5 text-base" : "min-h-11 pr-12 pl-4 text-base sm:text-sm"
+        className={`w-full rounded-lg border border-line bg-card text-ink placeholder:text-ink-soft transition focus:border-primary focus:outline-none ${
+          page ? "min-h-[3.25rem] pr-14 pl-5 text-base" : "min-h-11 pr-12 pl-4 text-base sm:text-sm"
         }`}
       />
       <button
         type="submit"
         aria-label="Search"
-        className={`absolute top-1/2 right-1 grid -translate-y-1/2 place-items-center rounded-full transition active:scale-95 ${
-          page ? "size-10 bg-accent text-on-accent hover:bg-accent-hover" : "size-9 text-ink-soft hover:bg-cream hover:text-espresso"
+        className={`absolute top-1/2 right-1 grid -translate-y-1/2 place-items-center rounded-md transition active:scale-95 ${
+          page ? "size-11 bg-primary text-on-primary hover:bg-primary-hover" : "size-9 text-ink-soft hover:bg-paper hover:text-navy"
         }`}
       >
         <SearchIcon size={page ? 20 : 18} />

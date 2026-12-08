@@ -83,9 +83,9 @@ export function ShareButton({ postId, title, excerpt, initialCount, initialShare
         onClick={() => void onClick()}
         aria-haspopup="dialog"
         aria-label={`Share this post (${state.count} ${state.count === 1 ? "share" : "shares"})`}
-        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 font-bold transition active:scale-95 ${
+        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 font-semibold transition active:scale-95 ${
           md ? "text-base" : "text-sm"
-        } ${state.shared ? "text-gold-deep" : "text-ink-soft"} hover:bg-cream hover:text-espresso`}
+        } ${state.shared ? "text-primary" : "text-ink-soft"} hover:bg-paper hover:text-navy`}
       >
         <ShareIcon size={md ? 22 : 19} />
         <span className="tabular-nums">{formatCount(state.count)}</span>
@@ -210,7 +210,7 @@ function ShareSheet({
   ];
 
   const row =
-    "flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-left font-bold text-espresso transition hover:bg-cream focus-visible:bg-cream active:scale-[0.98]";
+    "flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-left font-medium text-navy transition hover:bg-paper focus-visible:bg-paper active:scale-[0.98]";
 
   return (
     <dialog
@@ -220,18 +220,18 @@ function ShareSheet({
       onClick={(e) => {
         if (e.target === e.currentTarget) close(); // tap on the backdrop
       }}
-      className="fixed inset-x-0 bottom-0 m-0 mt-auto w-full max-w-none rounded-t-3xl bg-card p-0 text-ink shadow-card-hover backdrop:bg-scrim sm:inset-x-auto sm:bottom-auto sm:m-auto sm:max-w-sm sm:rounded-3xl"
+      className="fixed inset-x-0 bottom-0 m-0 mt-auto w-full max-w-none rounded-t-2xl border border-line bg-card p-0 text-ink shadow-card-hover backdrop:bg-scrim sm:inset-x-auto sm:bottom-auto sm:m-auto sm:max-w-sm sm:rounded-2xl"
     >
-      <div className="px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <h2 id="share-sheet-title" className="pl-1 text-lg font-extrabold text-espresso">
+      <div className="px-4 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5">
+        <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
+          <h2 id="share-sheet-title" className="pl-1 font-serif text-2xl font-medium text-navy">
             Share this conversation
           </h2>
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-cream hover:text-espresso"
+            className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-paper hover:text-navy"
           >
             <CloseIcon size={20} />
           </button>
@@ -277,7 +277,7 @@ function ShareSheet({
             </li>
           ))}
         </ul>
-        <p className="mt-2 truncate px-1 text-xs text-ink-soft">{url}</p>
+        <p className="mt-3 truncate border-t border-dashed border-line px-1 pt-3 text-xs text-ink-soft">{url}</p>
       </div>
     </dialog>
   );
@@ -285,12 +285,12 @@ function ShareSheet({
 
 function Circle({ children }: { children: ReactNode }) {
   return (
-    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-deep">
+    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
       {children}
     </span>
   );
 }
 
 function Glyph({ children }: { children: ReactNode }) {
-  return <span className="text-lg leading-none font-black">{children}</span>;
+  return <span className="font-serif text-lg leading-none font-semibold">{children}</span>;
 }

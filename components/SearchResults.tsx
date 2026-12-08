@@ -60,12 +60,12 @@ export function SearchResults({ q, initial }: { q: string; initial: FeedPage }) 
 
   return (
     <div>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {posts.map((post) => (
           <PostCard key={post.id} post={post} now={now} highlight={terms} />
         ))}
         {status === "loading" && (
-          <div className="space-y-4" role="status" aria-label="Loading more results">
+          <div className="space-y-5" role="status" aria-label="Loading more results">
             <PostCardSkeleton />
             <PostCardSkeleton />
           </div>
@@ -89,12 +89,12 @@ export function SearchResults({ q, initial }: { q: string; initial: FeedPage }) 
           <button
             type="button"
             onClick={() => void loadMore()}
-            className="min-h-11 rounded-full border border-espresso/15 bg-card px-6 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95"
+            className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-navy underline decoration-navy/30 underline-offset-[6px] transition hover:decoration-highlight"
           >
             {status === "error" || status === "limited" ? "Try again" : "Load more"}
           </button>
         )}
-        {!cursor && <p className="py-4 font-bold text-ink-soft">That&apos;s everything for &lsquo;{q}&rsquo;</p>}
+        {!cursor && <p className="py-4 font-serif text-lg text-ink-soft italic">That&apos;s everything for &lsquo;{q}&rsquo;</p>}
       </div>
     </div>
   );

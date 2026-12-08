@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f5efe4",
-    theme_color: "#f5efe4",
+    background_color: "#f8f7f3",
+    theme_color: "#f8f7f3",
     // New file names whenever the icons change: installed apps notice the
     // changed manifest and fetch the new icons (built from public/brand/logo.png).
     icons: [

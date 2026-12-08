@@ -12,7 +12,7 @@
 
 // Bump ASSETS_REV when cached files change outside a deploy id (e.g. new
 // icons), so even local/self-hosted builds replace their caches.
-const ASSETS_REV = "2"; // 2: AraTalk logo icons
+const ASSETS_REV = "3"; // 3: new palette (manifest colours)
 const VERSION = `${ASSETS_REV}-${process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`;
 
 const SOURCE = String.raw`

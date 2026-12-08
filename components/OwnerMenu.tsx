@@ -99,7 +99,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
   }
 
   const item =
-    "flex min-h-11 w-full items-center rounded-xl px-3 text-left text-sm font-bold transition hover:bg-cream active:scale-[0.98]";
+    "flex min-h-11 w-full items-center rounded-xl px-3 text-left text-sm font-semibold transition hover:bg-paper active:scale-[0.98]";
 
   return (
     <div ref={root} className="relative z-20">
@@ -111,7 +111,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        className="grid size-11 place-items-center rounded-full text-ink-soft transition hover:bg-cream hover:text-espresso active:scale-95"
+        className="grid size-11 place-items-center rounded-full text-ink-soft transition hover:bg-paper hover:text-navy active:scale-95"
       >
         <MoreIcon size={20} />
       </button>
@@ -119,14 +119,14 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
       {open && (
         <div
           id={menuId}
-          className="absolute top-full right-0 mt-1 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-espresso/10 bg-card p-1.5 text-left shadow-card-hover"
+          className="absolute top-full right-0 mt-1 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-card p-1.5 text-left shadow-card-hover"
         >
           {!confirming ? (
             <>
               {editable && (
                 <button
                   type="button"
-                  className={`${item} text-espresso`}
+                  className={`${item} text-navy`}
                   onClick={() => {
                     close();
                     onEdit?.();
@@ -144,7 +144,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
             </>
           ) : (
             <div className="p-2" role="group" aria-label={`Confirm deleting your ${label}`}>
-              <p className="text-sm font-bold text-ink">Delete your {label}?</p>
+              <p className="text-sm font-semibold text-ink">Delete your {label}?</p>
               <p className="mt-0.5 text-xs text-ink-soft">
                 {deleteNote ? `${deleteNote} ` : ""}This can&apos;t be undone.
               </p>
@@ -158,7 +158,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
                   type="button"
                   disabled={pending}
                   onClick={remove}
-                  className="min-h-11 flex-1 rounded-full bg-danger-strong px-3 text-sm font-bold text-on-danger transition hover:opacity-90 active:scale-95 disabled:opacity-60"
+                  className="min-h-11 flex-1 rounded-lg bg-danger-strong px-3 text-sm font-semibold text-on-danger transition hover:opacity-90 active:scale-95 disabled:opacity-60"
                 >
                   {pending ? "Deleting…" : "Delete"}
                 </button>
@@ -166,7 +166,7 @@ export function OwnerMenu({ label, createdAt, now, canEdit, deleteNote, onEdit, 
                   type="button"
                   disabled={pending}
                   onClick={() => setConfirming(false)}
-                  className="min-h-11 flex-1 rounded-full border border-espresso/15 px-3 text-sm font-bold text-espresso transition hover:bg-cream"
+                  className="min-h-11 flex-1 rounded-lg border border-line px-3 text-sm font-semibold text-navy transition hover:bg-paper"
                 >
                   Cancel
                 </button>

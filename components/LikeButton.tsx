@@ -69,12 +69,12 @@ export function LikeButton({
         aria-pressed={state.liked}
         aria-label={`${state.liked ? "Unlike" : "Like"} this ${target}`}
         title={error ?? undefined}
-        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 font-bold transition active:scale-95 ${
+        className={`relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 font-semibold transition active:scale-95 ${
           md ? "text-base" : xs ? "text-xs" : "text-sm"
         } ${
           state.liked
-            ? "bg-gold-soft text-gold-deep"
-            : "text-ink-soft hover:bg-cream hover:text-espresso"
+            ? "bg-primary-soft text-primary"
+            : "text-ink-soft hover:bg-paper hover:text-navy"
         }`}
       >
         <HeartIcon
@@ -88,7 +88,7 @@ export function LikeButton({
       {error && (
         <span
           role="alert"
-          className="absolute top-full left-0 z-20 mt-1 w-56 rounded-xl bg-espresso px-3 py-2 text-xs font-semibold text-cream shadow-lg"
+          className="absolute top-full left-0 z-20 mt-1 w-56 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-paper shadow-lg"
         >
           {error}
         </span>

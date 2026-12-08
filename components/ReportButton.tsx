@@ -59,13 +59,13 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-ink-soft transition hover:bg-cream hover:text-espresso"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-ink-soft transition hover:bg-paper hover:text-navy"
         >
           <FlagIcon size={16} /> Report
         </button>
       ) : (
-        <form onSubmit={submit} className="mt-2 rounded-2xl bg-cream p-3">
-          <label htmlFor={inputId} className="block text-sm font-bold text-espresso">
+        <form onSubmit={submit} className="mt-2 rounded-lg border border-line bg-paper p-3">
+          <label htmlFor={inputId} className="block text-sm font-semibold text-navy">
             Report this {label}
           </label>
           <input
@@ -74,7 +74,7 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
             onChange={(e) => setReason(e.target.value)}
             maxLength={200}
             placeholder="Reason (optional)"
-            className="mt-2 min-h-11 w-full rounded-xl border border-espresso/15 bg-card px-3 text-sm focus:border-gold focus:outline-none"
+            className="mt-2 min-h-11 w-full rounded-lg border border-line bg-card px-3 text-sm focus:border-primary focus:outline-none"
           />
           {error && (
             <p role="alert" className="mt-2 text-xs font-semibold text-danger">
@@ -85,14 +85,14 @@ export function ReportButton({ targetType, targetId, hiddenRedirect }: Props) {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft hover:bg-cream-deep"
+              className="min-h-11 rounded-lg px-4 text-sm font-semibold text-ink-soft hover:bg-paper-deep"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="min-h-11 rounded-full bg-espresso px-4 text-sm font-bold text-cream transition hover:bg-espresso-soft active:scale-95 disabled:opacity-60"
+              className="min-h-11 rounded-lg bg-navy px-4 text-sm font-semibold text-paper transition hover:bg-navy-soft active:scale-95 disabled:opacity-60"
             >
               {pending ? "Sending…" : "Send report"}
             </button>

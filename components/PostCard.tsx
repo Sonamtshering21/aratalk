@@ -25,36 +25,36 @@ export function PostCard({
   const href = `/post/${post.id}`;
   const createdAt = new Date(post.createdAt);
   return (
-    <article className="group relative min-w-0 rounded-card bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover">
+    <article className="group relative min-w-0 rounded-card border border-line bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover max-[399px]:px-4 sm:px-6">
       <CardViewTracker postId={post.id} />
-      <div className="mb-3 flex min-w-0 items-center gap-2.5 text-sm">
+      <div className="mb-3 flex min-w-0 items-center gap-1.5 text-[0.8125rem]">
         <Avatar nickname={post.nickname} />
         {/* min-w: the nickname never shrinks away next to the time and the bookmark. */}
-        <span className="min-w-[4.5rem] truncate font-bold text-espresso">{post.nickname}</span>
+        <span className="min-w-[4.5rem] truncate font-semibold text-navy">{post.nickname}</span>
         <span className="text-ink-soft" aria-hidden="true">·</span>
         <time dateTime={post.createdAt} className="shrink-0 text-ink-soft">
           {timeAgo(createdAt, now)}
         </time>
-        <span className="-my-2 -mr-2 ml-auto shrink-0">
+        <span className="-my-2 -mr-3 ml-auto shrink-0">
           <BookmarkButton postId={post.id} />
         </span>
       </div>
 
-      <h2 className="text-lg leading-snug font-extrabold wrap-anywhere text-ink">
+      <h2 className="font-serif text-[1.4rem] leading-snug font-medium tracking-tight wrap-anywhere text-navy">
         {/* Stretched link: the whole card is tappable, buttons sit above it. */}
         <Link href={href} className="after:absolute after:inset-0 after:rounded-card">
           <Highlight text={post.title} terms={highlight} />
         </Link>
       </h2>
-      <p className="mt-1.5 line-clamp-3 text-[0.95rem] leading-relaxed wrap-anywhere text-ink-soft">
+      <p className="mt-2 line-clamp-3 text-[0.95rem] leading-relaxed wrap-anywhere text-ink-soft">
         <Highlight text={post.excerpt} terms={highlight} />
       </p>
 
-      <div className="-ml-3 mt-3 flex items-center gap-1">
+      <div className="mt-4 -mb-2 flex items-center gap-1 border-t border-line pt-2 [&>*:first-child]:-ml-3">
         <LikeButton id={post.id} initialLiked={post.likedByMe} initialCount={post.likeCount} />
         <Link
           href={`${href}#comments`}
-          className="relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink-soft transition hover:bg-cream hover:text-espresso active:scale-95"
+          className="relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-soft transition hover:bg-paper hover:text-navy active:scale-95"
           aria-label={`${post.commentCount} comments`}
         >
           <ChatIcon size={19} />

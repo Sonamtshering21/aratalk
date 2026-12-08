@@ -64,10 +64,10 @@ export function InstallPrompt() {
     <div
       role="dialog"
       aria-label="Install AraTalk"
-      className="animate-slide-up fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-card bg-card p-3 pl-4 shadow-card-hover"
+      className="animate-slide-up fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-card border border-line bg-card p-3 pl-4 shadow-card-hover"
     >
       <div className="min-w-0 flex-1">
-        <p className="font-bold text-espresso">Install AraTalk</p>
+        <p className="font-serif text-lg leading-tight font-medium text-navy">Install AraTalk</p>
         <p className="text-sm text-ink-soft">Open it from your home screen, like an app.</p>
       </div>
       <button
@@ -77,7 +77,7 @@ export function InstallPrompt() {
           await event.userChoice;
           close();
         }}
-        className="min-h-11 shrink-0 rounded-full bg-accent px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover active:scale-95"
+        className="btn-stack min-h-11 shrink-0 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover"
       >
         Install
       </button>
@@ -85,7 +85,7 @@ export function InstallPrompt() {
         type="button"
         onClick={close}
         aria-label="Not now"
-        className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-cream hover:text-espresso"
+        className="grid size-11 shrink-0 place-items-center rounded-full text-ink-soft transition hover:bg-paper hover:text-navy"
       >
         <CloseIcon size={18} />
       </button>

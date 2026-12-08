@@ -12,8 +12,8 @@ type Props = {
 };
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-bold transition active:scale-95 disabled:opacity-50";
-const quiet = `${base} border border-espresso/15 bg-card text-espresso hover:border-gold hover:text-gold-deep`;
+  "inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition active:scale-95 disabled:opacity-50";
+const quiet = `${base} border border-line bg-card text-navy hover:border-navy/40`;
 const danger = `${base} border border-danger/30 bg-card text-danger hover:bg-danger-soft`;
 
 export function ItemActions({ kind, id, hidden, reportCount }: Props) {
@@ -39,10 +39,10 @@ export function ItemActions({ kind, id, hidden, reportCount }: Props) {
   const label = kind === "POST" ? "post" : "comment";
 
   return (
-    <div className="mt-3 border-t border-espresso/10 pt-3">
+    <div className="mt-3 border-t border-line pt-3">
       {confirming ? (
-        <div className="rounded-2xl bg-danger-soft p-3" role="group" aria-label={`Confirm deleting this ${label}`}>
-          <p className="text-sm font-bold text-danger">
+        <div className="rounded-lg bg-danger-soft p-3" role="group" aria-label={`Confirm deleting this ${label}`}>
+          <p className="text-sm font-semibold text-danger">
             Delete this {label} permanently?{" "}
             {kind === "POST" ? "Its comments go with it." : "Replies to it go with it."} This can&apos;t be undone.
           </p>

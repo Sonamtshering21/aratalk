@@ -10,7 +10,7 @@ export function Highlight({ text, terms }: { text: string; terms?: string[] }) {
     <>
       {highlightParts(text, terms).map((part, i) =>
         part.match ? (
-          <mark key={i} className="rounded-sm bg-gold-soft px-0.5 text-inherit">
+          <mark key={i} className="rounded-sm bg-primary-soft px-0.5 text-inherit">
             {part.text}
           </mark>
         ) : (

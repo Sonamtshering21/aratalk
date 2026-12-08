@@ -69,7 +69,7 @@ export function CommentsSection({
 
   return (
     <>
-      <ol className="space-y-3">
+      <ol className="space-y-4">
         {ordered.map((thread) => (
           <CommentThread key={thread.id} postId={postId} thread={thread} now={now} />
         ))}
@@ -85,7 +85,7 @@ export function CommentsSection({
             type="button"
             onClick={() => void loadMore()}
             disabled={status === "loading"}
-            className="min-h-11 rounded-full border border-espresso/15 bg-card px-6 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-navy underline decoration-navy/30 underline-offset-[6px] transition hover:decoration-highlight disabled:opacity-60"
           >
             {status === "loading" ? "Loading…" : status === "error" ? "Try again" : "Load more comments"}
           </button>

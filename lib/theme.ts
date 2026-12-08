@@ -9,7 +9,7 @@
 export type ThemeChoice = "light" | "dark" | "system";
 export const THEME_KEY = "aratalk:theme";
 /** Browser UI colour (status bar, task switcher) per resolved theme: the page background. */
-export const THEME_COLORS = { light: "#f5efe4", dark: "#18110d" } as const;
+export const THEME_COLORS = { light: "#f8f7f3", dark: "#0f1826" } as const;
 
 /**
  * Runs in <head> before anything paints. Kept tiny and dependency-free; every

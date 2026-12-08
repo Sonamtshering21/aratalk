@@ -3,35 +3,34 @@ import Link from "next/link";
 import { Suspense } from "react";
 import emblem from "@/public/icons/logo-192.png";
 import { BellLink } from "./BellLink";
+import { HeaderNav } from "./HeaderNav";
 import { HeaderSearch } from "./HeaderSearch";
 import { NotificationBell } from "./NotificationBell";
 import { PlusIcon } from "./icons";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-espresso/10 bg-cream/90 backdrop-blur-md">
-      <div className="relative mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4">
+        {/* Logo tile: the emblem and name on white, with a thin navy outline. */}
         <Link
           href="/"
-          className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-xl"
+          className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-xl border-[1.5px] border-navy/80 bg-white py-1 pr-2.5 pl-1 sm:gap-2.5 sm:pr-3.5"
           aria-label="AraTalk home"
         >
-          {/* The AraTalk emblem on the logo's own white, in both themes. */}
-          <span
-            className="size-10 shrink-0 overflow-hidden rounded-2xl bg-[#fdffff] shadow-sm ring-1 ring-[rgb(52_37_27/0.12)] transition-transform group-hover:-rotate-6"
-            aria-hidden="true"
-          >
-            <Image src={emblem} alt="" width={40} height={40} priority className="size-full" />
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block text-lg font-extrabold tracking-tight text-espresso">
-              Ara<span className="text-gold-deep">Talk</span>
+          <Image src={emblem} alt="" width={36} height={36} priority className="size-8 shrink-0 min-[360px]:size-9" />
+          <span className="min-w-0 leading-none">
+            <span className="block font-serif text-[1.3rem] font-semibold tracking-tight text-[#1b2a41]">
+              AraTalk
             </span>
-            <span className="block truncate text-xs font-semibold text-ink-soft">
-              No names. No shame. Just talk!
+            {/* Hidden on the narrowest phones, to leave room for the buttons. */}
+            <span className="mt-0.5 block truncate font-serif text-[0.8rem] text-[#5b6470] italic max-[359px]:hidden">
+              No names. No shame.
             </span>
           </span>
         </Link>
+
+        <HeaderNav />
 
         <div className="flex shrink-0 items-center gap-1 md:gap-3">
           <HeaderSearch />
@@ -42,11 +41,11 @@ export function Header() {
           <Link
             href="/new"
             aria-label="Create Post"
-            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 min-[360px]:px-4"
+            className="btn-stack ml-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-semibold text-on-primary hover:bg-primary-hover min-[480px]:px-4"
           >
             <PlusIcon size={18} />
-            {/* Icon only on the narrowest phones, to leave room for the bell. */}
-            <span className="max-[359px]:sr-only">Create Post</span>
+            {/* Icon only on phones, to leave room for the logo tile, search and bell. */}
+            <span className="max-[479px]:sr-only">Create Post</span>
           </Link>
         </div>
       </div>

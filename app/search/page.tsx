@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { EmptyState } from "@/components/EmptyState";
+import { PageHeading } from "@/components/PageHeading";
 import { SearchBox } from "@/components/SearchBox";
 import { SearchResults } from "@/components/SearchResults";
 import { FeedSkeleton } from "@/components/Skeletons";
@@ -19,7 +20,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <>
-      <h1 className="mb-3 text-2xl font-extrabold tracking-tight text-espresso">Search</h1>
+      <PageHeading eyebrow="Looking for something?" title="Search" />
       <Suspense
         fallback={
           <>
@@ -64,7 +65,7 @@ async function Results({ raw }: { raw: string | undefined }) {
     return (
       <>
         {box}
-        <p role="alert" className="mt-4 rounded-2xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
+        <p role="alert" className="mt-4 rounded-lg bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
           You&apos;re searching a bit fast. Have a sip of Ara and try again in a minute.
         </p>
       </>
@@ -80,7 +81,7 @@ async function Results({ raw }: { raw: string | undefined }) {
           <EmptyState emoji="🔎" title={`No talks found for ‘${q}’.`}>
             <p>
               Try another word — or{" "}
-              <Link href="/new" className="font-bold text-gold-deep underline underline-offset-2">
+              <Link href="/new" className="font-semibold text-primary underline underline-offset-4">
                 start this talk yourself
               </Link>
               .
@@ -89,7 +90,7 @@ async function Results({ raw }: { raw: string | undefined }) {
         ) : (
           <>
             <p className="mb-3 text-sm text-ink-soft">
-              Results for <span className="font-bold text-espresso">‘{q}’</span>
+              Results for <span className="font-semibold text-navy">‘{q}’</span>
             </p>
             <SearchResults key={q} q={q} initial={page} />
           </>

@@ -97,7 +97,7 @@ export function FeedList({
       <EmptyState emoji="🫖" title={text.title}>
         <p>
           {text.body}{" "}
-          <Link href="/new" className="font-bold text-gold-deep underline underline-offset-2">
+          <Link href="/new" className="font-semibold text-primary underline underline-offset-4">
             Start a conversation
           </Link>
           .
@@ -115,12 +115,12 @@ export function FeedList({
     >
       <NewPostsPill since={initial.readAt} />
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {posts.map((post) => (
           <PostCard key={post.id} post={post} now={now} />
         ))}
         {status === "loading" && (
-          <div className="space-y-4" role="status" aria-label="Loading more posts">
+          <div className="space-y-5" role="status" aria-label="Loading more posts">
             <PostCardSkeleton />
             <PostCardSkeleton />
           </div>
@@ -139,13 +139,13 @@ export function FeedList({
           <button
             type="button"
             onClick={() => void loadMore()}
-            className="min-h-11 rounded-full border border-espresso/15 bg-card px-6 text-sm font-bold text-espresso shadow-sm transition hover:border-gold hover:text-gold-deep active:scale-95"
+            className="min-h-11 px-3 font-medium text-navy underline decoration-navy/30 underline-offset-[6px] transition hover:decoration-highlight"
           >
             {status === "error" ? "Try again" : "Load more"}
           </button>
         )}
         {!cursor && (
-          <p className="py-4 font-bold text-ink-soft">You&apos;ve reached the end 🍶</p>
+          <p className="py-4 font-serif text-lg text-ink-soft italic">You&apos;ve reached the end 🍶</p>
         )}
       </div>
     </div>
@@ -188,7 +188,7 @@ function NewPostsPill({ since }: { since: number }) {
           window.scrollTo({ top: 0, behavior: "smooth" });
           router.refresh();
         }}
-        className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-espresso px-5 text-sm font-bold text-cream shadow-card-hover transition hover:bg-espresso-soft active:scale-95"
+        className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-paper shadow-lg transition hover:bg-navy-soft active:scale-95"
       >
         <span aria-hidden="true">↑</span>
         {count === 1 ? "1 new post" : `${count > 99 ? "99+" : count} new posts`}: tap to refresh

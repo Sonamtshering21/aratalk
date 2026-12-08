@@ -37,7 +37,7 @@ export function OwnPost({ id, title, body, createdAt, now, meta, content, footer
 
   if (deleted) {
     return (
-      <p role="status" className="py-6 text-center font-bold text-espresso">
+      <p role="status" className="py-6 text-center font-semibold text-navy">
         Deleted. Taking you back to the feed…
       </p>
     );
@@ -99,7 +99,7 @@ function EditPostForm({
   useEffect(() => titleRef.current?.focus(), []);
 
   const field =
-    "w-full rounded-2xl border border-espresso/15 bg-cream/50 px-4 text-base text-ink placeholder:text-ink-soft transition focus:border-gold focus:bg-card focus:outline-none";
+    "w-full rounded-lg border border-line bg-card px-4 text-base text-ink placeholder:text-ink-soft transition focus:border-primary focus:outline-none";
 
   return (
     <form
@@ -111,7 +111,7 @@ function EditPostForm({
     >
       <div>
         <div className="mb-1.5 flex items-baseline justify-between">
-          <label htmlFor="edit-title" className="font-bold text-espresso">
+          <label htmlFor="edit-title" className="font-semibold text-navy">
             Title
           </label>
           <span className="text-xs text-ink-soft tabular-nums">
@@ -133,7 +133,7 @@ function EditPostForm({
       </div>
       <div>
         <div className="mb-1.5 flex items-baseline justify-between">
-          <label htmlFor="edit-body" className="font-bold text-espresso">
+          <label htmlFor="edit-body" className="font-semibold text-navy">
             Description
           </label>
           <span className="text-xs text-ink-soft tabular-nums">
@@ -152,7 +152,7 @@ function EditPostForm({
         />
       </div>
       {state.error && (
-        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
+        <p role="alert" className="rounded-lg bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
           {state.error}
         </p>
       )}
@@ -160,14 +160,14 @@ function EditPostForm({
         <button
           type="button"
           onClick={onDone}
-          className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
+          className="min-h-11 rounded-lg px-4 text-sm font-semibold text-ink-soft transition hover:bg-paper-deep hover:text-navy"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={pending || title.trim().length < 3 || body.trim().length === 0}
-          className="min-h-11 rounded-full bg-accent px-5 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="btn-stack min-h-11 rounded-lg bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending ? "Saving…" : "Save changes"}
         </button>

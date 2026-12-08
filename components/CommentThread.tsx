@@ -86,7 +86,7 @@ export function CommentThread({
 
   if (deleted) {
     return (
-      <li className="min-w-0 rounded-card bg-card px-4 py-3 shadow-card">
+      <li className="min-w-0 rounded-card border border-line bg-card px-4 py-3 shadow-card">
         <p role="status" className="flex min-h-11 items-center text-sm font-semibold text-ink-soft">
           Comment deleted.
         </p>
@@ -100,7 +100,7 @@ export function CommentThread({
   };
 
   return (
-    <li className="min-w-0 rounded-card bg-card px-4 pt-4 pb-1 shadow-card">
+    <li className="min-w-0 rounded-card border border-line bg-card px-4 pt-4 pb-1 shadow-card">
       {comment ? (
         <>
           <CommentRow
@@ -133,7 +133,7 @@ export function CommentThread({
       )}
 
       {replies.length > 0 && (
-        <div className="mt-1 mb-3 ml-3 border-l-2 border-gold/45 pl-3 sm:ml-4 sm:pl-4">
+        <div className="mt-1 mb-3 ml-1 border-l-2 border-highlight/70 pl-2.5 min-[360px]:ml-3 min-[360px]:pl-3 sm:ml-4 sm:pl-4">
           <ol className="space-y-1" aria-label="Replies">
             {replies.map((reply) => (
               <li key={reply.id} className="min-w-0 pt-2">
@@ -153,7 +153,7 @@ export function CommentThread({
               type="button"
               onClick={() => void loadMore()}
               disabled={status === "loading"}
-              className="mt-1 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold text-gold-deep transition hover:bg-gold-soft active:scale-95 disabled:opacity-60"
+              className="mt-1 inline-flex min-h-11 items-center px-3 text-sm font-medium text-navy underline decoration-navy/30 underline-offset-[6px] transition hover:decoration-highlight disabled:opacity-60"
             >
               {status === "loading"
                 ? "Loading…"
@@ -204,12 +204,12 @@ function CommentRow({
   return (
     // id: notifications link straight to a comment (/post/…#comment-…).
     <article id={`comment-${comment.id}`} className="min-w-0 scroll-mt-24">
-      <div className="flex min-w-0 items-center gap-2.5 text-sm">
+      <div className="flex min-w-0 items-center gap-1.5 text-[0.8125rem]">
         <Avatar nickname={comment.nickname} />
         {/* min-w: the nickname never shrinks away next to the time and the ⋯ button. */}
-        <span className="min-w-[4.5rem] truncate font-bold text-espresso">{comment.nickname}</span>
+        <span className="min-w-[4.5rem] truncate font-semibold text-navy">{comment.nickname}</span>
         <span className="text-ink-soft" aria-hidden="true">·</span>
-        <time dateTime={comment.createdAt} className="shrink-0 text-ink-soft">
+        <time dateTime={comment.createdAt} className="min-w-0 truncate text-ink-soft">
           {timeAgo(new Date(comment.createdAt), now)}
         </time>
         {comment.mine && (
@@ -259,7 +259,7 @@ function CommentRow({
           type="button"
           onClick={onReply}
           aria-label={`Reply to ${comment.nickname}`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-ink-soft transition hover:bg-cream hover:text-espresso active:scale-95"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-ink-soft transition hover:bg-paper hover:text-navy active:scale-95"
         >
           <ReplyIcon size={16} /> Reply
         </button>
@@ -315,10 +315,10 @@ function EditCommentForm({
         required
         maxLength={COMMENT_MAX}
         rows={3}
-        className="w-full resize-y rounded-2xl border border-espresso/15 bg-cream/50 px-4 py-3 text-base leading-relaxed text-ink transition focus:border-gold focus:bg-card focus:outline-none"
+        className="w-full resize-y rounded-lg border border-line bg-card px-4 py-3 text-base leading-relaxed text-ink transition focus:border-primary focus:outline-none"
       />
       {error && (
-        <p role="alert" className="mt-2 rounded-xl bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">
+        <p role="alert" className="mt-2 rounded-lg bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">
           {error}
         </p>
       )}
@@ -330,14 +330,14 @@ function EditCommentForm({
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft transition hover:bg-cream-deep hover:text-espresso"
+            className="min-h-11 rounded-lg px-4 text-sm font-semibold text-ink-soft transition hover:bg-paper-deep hover:text-navy"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={pending || text.trim().length === 0}
-            className="min-h-11 rounded-full bg-accent px-5 text-sm font-bold text-on-accent shadow-sm transition hover:bg-accent-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+            className="btn-stack min-h-11 rounded-lg bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {pending ? "Saving…" : "Save"}
           </button>

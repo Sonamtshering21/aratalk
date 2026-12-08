@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeading } from "@/components/PageHeading";
 import { SavedList } from "@/components/SavedList";
 
 export const metadata: Metadata = {
@@ -9,8 +10,9 @@ export const metadata: Metadata = {
 export default function SavedPage() {
   return (
     <>
-      <h1 className="text-2xl font-extrabold tracking-tight text-espresso">Saved posts</h1>
-      <p className="mt-1 mb-5 text-sm text-ink-soft">Saved on this device only.</p>
+      <PageHeading eyebrow="Kept for later" title="Saved posts">
+        <p className="text-sm">Saved on this device only.</p>
+      </PageHeading>
       <SavedList />
     </>
   );

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the site's own theme switch (data-theme on <html>), not the device setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Colour tokens. Light values are the defaults (also without JavaScript);
  * dark values are set under [data-theme="dark"], chosen before first paint by
